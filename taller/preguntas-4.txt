@@ -1,0 +1,50 @@
+*Menciona una profesión que usa uniforme|Policía 25|Enfermera 21:enfermero|Doctor 16:médico|Bombero 13|Piloto 8:azafata,sobrecargo|Militar 8:soldado|Mesero 5:chef,cocinero
+*Menciona algo que hace un doctor|Recetar medicina 32:recetar,receta|Operar 21:cirugía|Revisar al paciente 20:revisar,consultar|Inyectar 10:poner inyecciones|Escribir con letra fea 7:letra fea|Hacerte esperar 6:esperar
+*Menciona algo que hace un bombero|Apagar incendios 59:apagar fuego,incendios|Bajar gatos de los árboles 14:gatos,rescatar gatos|Rescatar gente 13:rescatar,salvar vidas|Subir escaleras 5:escalera|Manejar el camión rojo 4:camión|Quitar panales 3:abejas
+*Menciona algo que usa un carpintero|Martillo 31|Clavos 19:clavo|Madera 17|Serrucho 15:sierra|Lija 8|Metro 5:cinta métrica|Lápiz 3
+*Menciona algo que usa un chef|Cuchillo 27:cuchillos|Gorro 23|Mandil 14:delantal,filipina|Sartén 13:ollas,olla|Estufa 9:horno|Cuchara 7|Ingredientes 4:sal
+*Menciona algo que hace un maestro|Dar clases 32:enseñar,explicar|Dejar tarea 26:tarea|Calificar 14:poner calificaciones,exámenes|Regañar 12|Pasar lista 9:lista|Escribir en el pizarrón 5:escribir
+Menciona algo que hacen los alumnos cuando no está el maestro|Platicar 26:hablar|Aventar papeles 21:papelitos,aventar cosas|Pararse de su lugar 15:pararse,correr|Ver el celular 14:celular|Gritar 11:hacer ruido,relajo|Copiar la tarea 7:copiar|Comer 4
+Menciona un pretexto por no llevar la tarea|Se la comió el perro 32:perro|Se me olvidó 28:olvidé,se me olvidó en casa|Estaba enfermo 14:enfermo|Se fue la luz 9:luz,no había internet,internet|No entendí 8:no le entendí|No nos dejaron 4:no sabía
+*Menciona una materia de la escuela que es difícil|Matemáticas 54:mate|Física 14|Química 12|Inglés 8|Historia 6|Español 4
+*Menciona algo que hay en una oficina|Computadora 32:computadoras|Escritorio 20:escritorios|Sillas 11:silla|Papeles 10:hojas,papel|Teléfono 9|Impresora 8:copiadora|Cafetera 6:café
+Menciona algo que hace la gente en el trabajo cuando no está el jefe|Ver el celular 32:celular,redes|Platicar 24:chismear,chisme|Comer 14|Salirse temprano 11:irse,salirse|Dormir 7|Jugar 5:videos,ver videos|Descansar 4
+Menciona algo que se roban de la oficina|Plumas 38:pluma,bolígrafos|Hojas 19:papel|La comida del refri 14:comida|Clips 8:grapas,engrapadora|Papel de baño 7|Café 7:azúcar|Post-its 5:notas,cuadernos
+Menciona algo que pasa en una junta aburrida|La gente se duerme 26:dormirse,dormir|Ven el celular 25:celular|Bostezan 17:bostezar|Hacen dibujitos 10:dibujar,rayar|Ven el reloj 8:reloj|Alguien habla de más 7:hablar|Se comen las galletas 4:galletas,comer
+*Menciona algo que haces en el banco|Fila 25:formarse,esperar|Sacar dinero 24:retirar|Depositar 21:meter dinero|Pagar 13|Cambiar un cheque 8:cheque|Pedir un préstamo 5:préstamo|Abrir una cuenta 3:cuenta
+*Menciona algo que hay en un hospital|Doctores 27:doctor,médicos|Camas 17:cama,camillas|Enfermos 16:pacientes|Enfermeras 15:enfermera|Medicinas 9:medicina|Ambulancias 8:ambulancia|Jeringas 5:inyecciones
+*Menciona algo que hay en un gimnasio|Pesas 36|Caminadoras 21:caminadora|Bicicletas 11:bicicleta|Espejos 10|Gente musculosa 9:gente|Aparatos 7:máquinas|Toallas 3:sudor
+*Menciona algo que hay en una iglesia|Cruz 24:cristo|Santos 19:vírgenes,virgen|Bancas 16|Padre 15:sacerdote,cura|Velas 10:veladoras|Campana 8:campanas|Agua bendita 5
+*Menciona algo que hay en un aeropuerto|Aviones 37:avión|Maletas 21:equipaje|Pasajeros 13:gente|Pilotos 8:azafatas|Tiendas 7:comida cara|Filas 7:fila|Pantallas 4
+*Menciona algo que hay en un hotel|Camas 27:cama|Alberca 19|Recepción 13:recepcionista|Toallas 11|Jaboncitos 11:jabones,shampoo|Elevador 7|Desayuno 7:bufet,restaurante
+Menciona algo que la gente se lleva del hotel|Jaboncitos 35:jabones,jabón|Toallas 26:toalla|Shampoo 17:champú|Pantuflas 7|Bata 6|Plumas 4:pluma|Papel de baño 2:café
+*Menciona algo que hay en un restaurante|Comida 22|Mesas 20:mesa,sillas|Meseros 19:mesero|Menú 13:carta|Platos 9:cubiertos,vasos|Servilletas 7|Propina 5
+Menciona algo molesto que pasa en un restaurante|Tardan mucho 34:tardarse,esperar,lento|La comida llega fría 17:comida fría,fría|Mal servicio 15:mesero grosero,mala atención|Un cabello en la sopa 14:cabello,pelo,pelo en la comida|Niños gritando 8:niños,ruido|Está muy caro 7:caro,la cuenta
+*Menciona algo que hay en la calle|Coches 30:carros|Baches 23:hoyos|Semáforos 14:semáforo|Gente 11:personas|Perros 8|Basura 7|Puestos 5:puestos de comida,árboles
+*Menciona algo que venden en los semáforos|Chicles 29:dulces|Flores 17:rosas|Limpian el parabrisas 15:limpiaparabrisas,limpiar vidrios|Cargadores 11:accesorios de celular|Agua 10:refrescos|Papitas 8:cacahuates|Juguetes 6:periódicos
+Menciona algo que se oye pasar por la calle en México|El del gas 28:gas|Los tamales oaxaqueños 27:tamales,tamalero|El fierro viejo 23:fierro viejo,colchones|El camotero 9:camotes,camote|El afilador 5|El camión de la basura 5:basura,campana
+*Menciona algo que hay en una casa de espantos o que da miedo de noche|Fantasmas 29:fantasma|Oscuridad 21:lo oscuro|Ruidos 16:ruidos raros|Telarañas 9:arañas|La Llorona 11:llorona|Brujas 6|Muñecas 5:muñeca
+*Menciona una leyenda o personaje de espantos mexicano|La Llorona 57:llorona|El Chupacabras 13:chupacabras|El Coco 8:coco|El Nahual 9:nahual|La Bruja 5:brujas|El Charro Negro 5:charro negro|El Hombre del Costal 2:viejo del costal
+*Menciona un miedo común|Las alturas 25:altura,caerse|La muerte 19:morir|La oscuridad 14:oscuro|Las arañas 13:arañas,insectos|Las víboras 11:serpientes|Hablar en público 8|Quedarse solo 6:soledad
+*Menciona algo que la gente hace para bajar de peso|Hacer dieta 38:dieta|Hacer ejercicio 30:ejercicio,gimnasio|Correr 11:caminar|Tomar mucha agua 7:agua|Dejar el refresco 6:refresco|Tomar tés 4:té,licuados
+Menciona un remedio casero mexicano|Té de manzanilla 24:té,manzanilla|Vaporub 23:vickvaporub,vick|Limón con miel 20:miel,limón|Sobada 9:sobar|Ajo 8|Suero 6:refresco con sal|Pasarse un huevo 6:limpia,huevo
+*Menciona algo que haces cuando tienes gripa|Tomar medicina 27:pastillas,medicina|Dormir 18:descansar,reposo|Tomar té 18:té|Sonarme la nariz 13:sonarse,pañuelos|Comer caldo 11:caldo de pollo,caldo|Ponerme Vaporub 6:vaporub|Ir al doctor 5:doctor
+*Menciona algo que tiene un bebé|Pañal 34:pañales|Biberón 21:mamila|Chupón 14|Cuna 10|Sonaja 7:juguetes|Cobija 6:cobijita|Carriola 5
+Menciona algo que hace un bebé|Llorar 47|Dormir 18|Hacer popó 12:popó,ensuciar el pañal|Comer 8:tomar leche|Reírse 6:sonreír|Gatear 5|Babear 3
+*Menciona algo que se hereda de los papás|El color de los ojos 20:ojos|La nariz 14|El carácter 18:genio|El dinero 11:casa,terreno|El apellido 11|El cabello 10:pelo,calvicie|Las enfermedades 7:diabetes|La estatura 5
+*Menciona un apellido muy común en México|Hernández 28|García 21|Martínez 14|López 13|González 9|Pérez 7|Rodríguez 5
+*Menciona un nombre de mujer muy mexicano|María 29|Guadalupe 28:lupe,lupita|Juana 9|Carmen 7|Rosa 7|Josefina 5|Fernanda 5:sofía
+*Menciona un nombre de hombre muy mexicano|José 27|Juan 24|Pedro 12|Luis 9|Jesús 8|Miguel 7|Francisco 6:pancho
+*Menciona un nombre común para un perro|Firulais 25|Max 17|Rocky 12|Solovino 11|Toby 9|Negro 8:negra|Canela 7|Luna 6
+*Menciona un apodo muy común en México|Gordo 26:gordito,gorda|Flaco 21:flaca|Chaparro 14:chaparrita|Güero 12:güera|Chino 7|Pelón 6
+*Menciona algo que se dobla|Ropa 38|Papel 19:hoja|Sábanas 12:cobijas|Servilleta 8:servilletas|Rodilla 7:rodillas,brazo|Toalla 6|Tortilla 5:quesadilla|Esquina 2
+*Menciona algo que se amarra|Agujetas 45:zapatos,tenis|Cabello 14:pelo|Perro 12|Tamal 6:tamales|Corbata 8|Caballo 6|Barco 3:globo
+*Menciona algo que se pela|Naranja 24:mandarina|Plátano 21|Papa 18:papas|Cebolla 8|Huevo 8:huevo cocido|Cacahuate 7:cacahuates|Cable 5|Zanahoria 5
+*Menciona algo que se exprime|Limón 44:limones|Naranja 25:naranjas|Ropa 11|Trapo 7:jerga|Esponja 5|Barro 5:grano,barros
+*Menciona algo que se tira a la basura|Papel 20:papeles|Restos de comida 23:comida,cáscaras|Envases 17:botellas,latas|Bolsas 11:plástico|Pañales 9|Cartón 6|Ropa vieja 5
+*Menciona algo que se recicla|Botellas de plástico 34:plástico,pet,botellas|Papel 20|Latas 16:aluminio|Cartón 15|Vidrio 8|Pilas 3|Los regalos 3:regalos
+*Menciona algo que tiene la gente en la sala|Sillones 34:sillón,sofá|Tele 25:televisión,pantalla|Mesa de centro 13:mesa|Cuadros 9:fotos|Lámpara 6|Cojines 6|Plantas 4
+*Menciona algo que tiene la gente en su buró|Lámpara 29|Celular 21:cargador|Reloj 12:despertador|Libro 12:libros|Vaso de agua 11:agua|Medicinas 7:pastillas|Lentes 5
+*Menciona algo que hay en la bolsa de una mujer|Maquillaje 28:labial,espejo|Cartera 19:dinero|Celular 16|Llaves 13|Pañuelos 9:kleenex|Perfume 6|Dulces 5:chicles
+*Menciona algo que hay en la cartera de un hombre|Dinero 29:billetes|Tarjetas 22:tarjeta|Identificación 18:ine,credencial,licencia|Fotos 13:foto|Recibos viejos 9:tickets,recibos,papeles|Nada 5|Una estampita 2:santo
+*Menciona algo que se usa para limpiar la casa|Escoba 30|Trapeador 21:mopa|Cloro 14|Jabón 11:detergente|Trapo 9:jerga|Limpiador de pisos 8:fabuloso,pinol|Aspiradora 5
