@@ -27,7 +27,7 @@ const Escena=(()=>{
   const L=[],F=S?Q.fams(S):[[],[]],vacio=!S||Q.sinDir(S);
   if(vacio){DEMO.forEach((D,k)=>D.forEach((a,i)=>L.push({p:'m'+k+i,a,n:'',...mesa(k,i,5),ola:i+k*5})));return L}
   const N=p=>Q.nom(S,v,p),A=p=>Q.mono(S,v,p);
-  if(sala==='rapido'){if(v.ps)v.ps.forEach((p,k)=>{if(k&&v.ps[0]===p)return;const toca=v.vu===k&&v.f!=='v';L.push({p:p+k,id:p,a:A(p),n:N(p),x:k?8:-8,y:2.0,z:0,e:1.12,g:(k?-1:1)*(toca?.12:.3),yo:v.vu===k,feliz:v.f==='v'&&v.vi===5&&Q.total(v)>=META,bajo:1})});return L}
+  if(sala==='rapido'){if(v.ps)v.ps.forEach((p,k)=>{if(k&&v.ps[0]===p)return;const toca=v.vu===k&&v.f!=='v';L.push({p:p+k,id:p,a:A(p),n:N(p),x:k?8:-8,y:2.0,z:0,e:1.12,g:(k?-1:1)*(toca?.12:.3),yo:v.vu===k,feliz:v.f==='v'&&v.vp===5&&d>TMP.punto&&Q.total(v)>=META,bajo:1})});return L}
   if(sala==='vacio'){const g=v.ga,W=g===null||g===undefined?[]:F[g],n=Math.min(W.length,9);W.slice(0,9).forEach((q,i)=>L.push({p:q.p,a:q.a,n:q.n,x:(i-(n-1)/2)*Math.min(1.7,11/n),y:PISO,z:2.6,e:1.12,g:0,feliz:1,ola:i,bajo:1}));
    const O=g===null||g===undefined?[...F[0],...F[1]]:F[1-g],m=Math.min(O.length,12);O.slice(0,12).forEach((q,i)=>L.push({p:q.p,a:q.a,n:'',x:(i-(m-1)/2)*Math.min(1.35,14/m),y:PISO,z:-1.6,e:.8,g:0}));return L}
   const duelo=v.e==='duelo'||v.e==='juega'&&v.ul?.t==='jp'&&d<.4;
@@ -73,11 +73,11 @@ const Escena=(()=>{
   else if(v.e==='fin'){const g=v.ga,si=v.tot!==null&&v.tot!==undefined;h=g===null||g===undefined?'<div class="vis gano"><h2>¡Empate!</h2><p>Gracias por jugar</p></div>':`<div class="vis gano"><small>${si&&v.tot>=META?'¡Ganaron el Dinero Rápido!':'Tenemos ganadores'}</small><h2 style="font-size:${cabe(FN()[g],1000,220,118)}px">¡${esc(FN()[g])}!</h2><p>${v.pts[g]} puntos${si?` · Dinero Rápido: ${v.tot}`:''}</p></div>`}
   if(!resp){T._q='';if(!(T.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'&&T._h&&h.includes('<form')))set(T,h)}
   else{ /* las respuestas: cada una es una placa que se voltea */
-   const k=v.g+v.q.id;if(T._q!==k){T._q=k;T._h='';const n=v.ab.length,izq=Math.max(4,Math.ceil(n/2));T.innerHTML=`<div class="resp">${Array.from({length:8},(_,i)=>i<n?`<div class="r" style="--i:${i}"><div><div class="ca c0"><b>${i+1}</b></div><div class="ca c1"><span></span><b></b></div></div></div>`:`<div class="r vac" style="--i:${i}"></div>`).join('')}</div>`}
+   const k=v.g+v.q.id;if(T._q!==k){T._q=k;T._h='';const n=v.ab.length;T.innerHTML=`<div class="resp" style="--f:${Math.ceil(Math.max(6,n)/2)}">${Array.from({length:Math.max(6,n)},(_,i)=>i<n?`<div class="r" style="--i:${i}"><div><div class="ca c0"><b>${i+1}</b></div><div class="ca c1"><span></span><b></b></div></div></div>`:`<div class="r vac" style="--i:${i}"></div>`).join('')}</div>`}
    const C=T.firstChild.children,faltan=v.e==='cobra'?v.ab.map((a,i)=>a[2]?i:-1).filter(i=>i>=0).reverse():[];
    v.ab.forEach((a,i)=>{const e=C[i],ul=v.ul?.t==='si'&&v.ul.i===i,re=a&&a[2],k=re?faltan.indexOf(i):-1,ve=a&&(re?d>TMP.cobra+k*TMP.resto:!ul||d>TMP.abre);
-    if(a&&e._t!==a[0]){e._t=a[0];const s=e.querySelector('.c1 span');s.textContent=a[0];s.style.fontSize=cabe(a[0].toUpperCase(),372,68,43,20)+'px';e.querySelector('.c1 b').textContent=a[1]}
-    on(e,'va',ul&&!ve);on(e,'ab',ve);on(e,'re',re);on(e,'ya',ul&&ve&&d<3)})}
+    if(a&&e._t!==a[0]){e._t=a[0];const s=e.querySelector('.c1 span');s.textContent=a[0];s.style.fontSize=cabe(a[0].toUpperCase(),356,v.ab.length>6?68:118,56,20)+'px';e.querySelector('.c1 b').textContent=a[1]}
+    on(e,'ab',ve);on(e,'re',re);on(e,'ya',ul&&ve&&d<3)})}
   /* Marcadores de las familias */
   const ll=v.e==='cobra'?d>1.5:true;
   [0,1].forEach(k=>{const e=$('f'+k),nom=S?FN()[k]:FAM[k];let pts=v.pts[k];if(v.e==='cobra'&&!ll&&v.ga===k)pts-=v.po;
@@ -98,15 +98,15 @@ const Escena=(()=>{
   if(!R.firstChild)R.innerHTML=`<div class="rq"></div><div class="rf">${Array.from({length:5},(_,i)=>[0,1].map(k=>`<div class="ra" data-c="${k}${i}"><i>${i+1}</i><span></span><b></b></div>`).join('')).join('')}<div class="tapado"><b>Aquí no se ve nada</b></div></div><div class="rt"></div>`;
   const N=v.ps.map(p=>Q.nom(S,v,p));
   set(R.children[0],va?`<div style="font-size:${cabe(v.qs[v.i].t,1150,88,46)}px">${esc(v.qs[v.i].t)}</div>`:v.f==='v'&&v.vi>0?`<div style="font-size:${cabe(v.qs[v.vi-1].t,1150,88,46)}px">${esc(v.qs[v.vi-1].t)}</div>`:`<div style="font-size:44px"><span>${v.vu?'Segunda vuelta':'Primera vuelta'}</span> · ${v.f==='v'?'a ver qué dijo '+esc(N[v.vu]):'contesta '+esc(N[v.vu])}</div>`);
-  for(const e of R.querySelectorAll('.ra')){const k=+e.dataset.c[0],i=+e.dataset.c[1],a=v.ra[k][i],pas=k<v.vu,ya=pas||v.f==='v'&&k===v.vu&&v.vi>i,es=!pas&&v.f==='v'&&v.vi===i+1,pu=ya&&(!es||d>TMP.punto),hay=k===v.vu&&a&&!ya;
-   cl(e,'ra'+(v.f==='c'&&va&&k===v.vu&&v.i===i?' va':'')+(ya?' di':'')+(pu?a?.[1]?' pu':' ce':''));const tx=ya?(a?esc(a[0]||'—'):'Sin respuesta'):hay?'<span class="pt"><u></u><u></u><u></u></span>':'';
-   if(set(e.children[1],tx)&&ya)e.children[1].style.fontSize=cabe((a?.[0]||'Sin respuesta').toUpperCase(),400,44,37,17)+'px';set(e.children[2],pu?String(a?.[1]||0):'')}
+  for(const e of R.querySelectorAll('.ra')){const k=+e.dataset.c[0],i=+e.dataset.c[1],a=v.ra[k][i],pas=k<v.vu,ya=pas||v.f==='v'&&k===v.vu&&v.vi>i,pu=pas||ya&&v.vp>i&&(v.vp>i+1||v.ul?.t!=='pun'||d>TMP.punto),hay=k===v.vu&&a&&!ya;
+   cl(e,'ra'+(v.f==='c'&&va&&k===v.vu&&v.i===i?' va':'')+(ya?' di':'')+(pu?a?.[1]?' pu':' ce':ya&&v.vp===i&&v.ul?.t!=='pun'?' es':ya&&!pu?' es su':''));const tx=ya?(a?esc(a[0]||'Otra respuesta'):'Sin respuesta'):hay?'<span class="pt"><u></u><u></u><u></u></span>':'';
+   if(set(e.children[1],tx)&&ya)e.children[1].style.fontSize=cabe((a?a[0]||'Otra respuesta':'Sin respuesta').toUpperCase(),400,44,37,17)+'px';set(e.children[2],pu?String(a?.[1]||0):'')}
   on(R.querySelector('.tapado'),'ve',v.vu===1&&(v.f==='l'||v.f==='c'));
-  let tot=0;v.ra.forEach((L,k)=>L.forEach((a,i)=>{if(a&&(k<v.vu||v.f==='v'&&k===v.vu&&(v.vi>i+1||v.vi===i+1&&d>TMP.punto)))tot+=a[1]}));const tap=v.vu===1&&v.f!=='v';
+  const tot=Q.van(v,d),tap=v.vu===1&&v.f!=='v';
   R._v=(R._v??0)+(tot-(R._v??0))*.2;if(Math.abs(tot-R._v)<.6)R._v=tot;set(R.children[2],tap?`<span>Faltan <b style="min-width:0">${Math.max(0,META-tot)}</b> puntos para ganar</span>`:`Total <b>${Math.round(R._v)}</b> de ${META}`);cl(R.children[2],'rt'+(tot>=META?' ya':''));
   const C=$('reloj');set(C,String(seg));cl(C,'pant'+(v.f==='c'&&va&&seg<=5?' poco':''));
   const cu=v.f==='c'&&n<v.ini?Math.ceil((v.ini-n)/1000):0;set($('cuenta'),cu>0&&cu<4?`<b>${cu}</b>`:'');
-  if(v.f==='v'&&v.vi===5&&d>TMP.punto&&tot>=META&&!hechos.has('fx')){hechos.add('fx');if(d<TMP.punto+1.2)Fiesta.tira(3)}}
+  if(v.f==='v'&&v.vp===5&&d>TMP.punto&&tot>=META&&!hechos.has('fx')){hechos.add('fx');if(d<TMP.punto+1.2)Fiesta.tira(3)}}
 
  const X_='<i><svg viewBox="0 0 100 100"><path d="M22 6 50 34 78 6 94 22 66 50 94 78 78 94 50 66 22 94 6 78 34 50 6 22Z" fill="#ff1f3d" stroke="#fffaf0" stroke-width="7" stroke-linejoin="round"/></svg></i>';
  function letreros(v,d,G){
@@ -117,7 +117,7 @@ const Escena=(()=>{
    if(v.e==='juega'){ct='t'+v.tu;c=v.pe?`Contesta <b>${N(v.pe)}</b>`:'';if(v.ul?.t==='jp'&&d<2.4)c=v.ul.pasa?`¡Pasan! Les toca a <b>${fn(v.tu)}</b>`:`¡A jugar, <b>${fn(v.tu)}</b>!`}
    if(v.e==='robo'){ct='t'+v.tu;c=`A robar con una sola respuesta: <b>${fn(v.tu)}</b>`;if(d>TMP.tacha&&d<TMP.tacha+2.3){g=`Tres errores<b style="font-size:${cabeR(FN()[v.tu])}rem">¡A robar!</b>${fn(v.tu)}`;gc='t'+v.tu}}
    if(v.e==='cobra'){const a=v.ul?.t==='no'?1.3:1.5;if(d>a&&d<TMP.cobra+.5){g=`${v.ul?.todo?'¡Tablero completo!':v.ul?.robo===1?'¡Se robaron los puntos!':v.ul?.robo===0?'No se los pudieron robar':'Se llevan los puntos'}<b style="font-size:${cabeR(FN()[v.ga])}rem">${fn(v.ga)}</b>+${v.po} puntos`;gc='gana'}else if(d>TMP.cobra+.5){ct='t'+v.ga;c=`${v.po} puntos para <b>${fn(v.ga)}</b>`}if(d>a&&!hechos.has('fx')){hechos.add('fx');if(d<a+1.2&&!v.des)Fiesta.tira(v.ul?.todo||v.ul?.robo===1?2:1)}}
-   if(v.e==='rap'){if(v.f==='elige')c='Escojan a dos personas';if(v.f==='v'&&v.vi===5&&d>TMP.punto+.9&&d<TMP.punto+5.5){const T=Q.total(v);if(T>=META){g='¡Ganaron el Dinero Rápido!<b>¡'+T+'!</b>'+fn(v.tu);gc='gana'}else if(v.vu){g=`Les faltaron ${META-T}<b>${T} puntos</b>¡Casi!`}}
+   if(v.e==='rap'){if(v.f==='elige')c='Escojan a dos personas';if(v.f==='v'&&v.vp===5&&d>TMP.punto+.9&&d<TMP.punto+5.5){const T=Q.total(v);if(T>=META){g='¡Ganaron el Dinero Rápido!<b>¡'+T+'!</b>'+fn(v.tu);gc='gana'}else if(v.vu){g=`Les faltaron ${META-T}<b>${T} puntos</b>¡Casi!`}}
     if(v.f==='c'&&v.ul?.t==='rep'&&d<1.6)c='¡Esa ya la dijeron! Otra'}
    if(v.e==='fin'&&!hechos.has('fx')&&d>.9){hechos.add('fx');if(d<3)Fiesta.tira(2)}}
   else if($('equis')._h){set($('equis'),'');on($('equis'),'ve',0)}
@@ -132,15 +132,15 @@ const Escena=(()=>{
  const cabeR=s=>Math.min(14,190/Math.max(1,s.length+1)).toFixed(1);
 
  /* ---- Sonido: cada golpe pasa una sola vez, en su segundo. Si la pantalla se recarga a medias, los que ya pasaron no suenan ---- */
- const da=(k,d,en,...s)=>{if(d>=en&&!hechos.has(k)){hechos.add(k);if(d<en+.9)suena(...s)}};
+ const da=(k,d,en,...s)=>{if(d>=en&&!hechos.has(k)){hechos.add(k);if(d<en+1.7)suena(...s)}};
  function sonidos(v,d,T){
   const e=v.e,f=v.f,u=v.ul||{},D=TMP;
   if(e==='fam'){da('a',d,.2,'foro','entra',.6);da('b',d,.7,'foro','nombre',.5);da('c',d,3.9,'foro','nombre',.5)}
   if(e==='duelo'&&f==='llama'){da('a',d,.35,'foro','nombre',.6);da('b',d,1.25,'foro','sel',.8)}
   if(e==='duelo'&&f==='lee')da('a',d,.05,'foro','oferta',.55);
   if(u.t==='toca'){da('a',d,0,'nota',v.bz?660:880,.55);da('b',d,.13,'nota',v.bz?880:1175,.55)}
-  if(u.t==='si'){for(let i=0;i<4;i++)da('t'+i,d,.05+i*.21,'tic',480+i*110,.3);da('ab',d,D.abre,'foro',u.i===0?'gana':'bien',u.i===0?.7:.85)}
-  if(u.t==='no')da('no',d,.02,'foro','chicharra',.85);
+  if(u.t==='si'){da('ab',d,D.abre-.03,'acierto');da('ab2',d,D.abre+.1,'foro',u.i===0?'gana':'bien',.6)}
+  if(u.t==='no')da('no',d,.02,'tache');
   if(u.t==='jp')da('jp',d,.1,'foro','sel',.8);
   if(e==='robo')da('ro',d,D.tacha,'foro','oferta',.8);
   if(e==='cobra'){const a=u.t==='no'?1.3:1.5;da('ca',d,a,'foro','caja',.9);da('ga',d,a+.25,'foro',u.todo||u.robo===1?'premio':'gana',.8);let k=0;v.ab.forEach((x,i)=>{if(x[2])da('r'+i,d,D.cobra+k++*D.resto,'sello')})}
@@ -148,14 +148,17 @@ const Escena=(()=>{
    if(f==='elige')da('a',d,.3,'foro','entra',.7);if(f==='l')da('a',d,.75,'foro','nombre',.6);
    if(f==='c'){const n=now(),q=Math.ceil((v.ini-n)/1000),s=Math.ceil((v.fin-n)/1000);
     if(q!==sonidos.q||v.ini!==sonidos.ini){if(q>0&&q<4)suena('nota',440,.5);if(q===0&&sonidos.q===1)suena('nota',880,.6);sonidos.q=q;sonidos.ini=v.ini}
-    if(s!==sonidos.s){if(q<=0&&s>0&&s<=5)suena('tic',900,.45);if(s===0)suena('foro','chicharra',.7);sonidos.s=s}
+    if(s!==sonidos.s){if(s===0&&sonidos.s===1)suena('tache');sonidos.s=s}
+    /* El tictac: uno por segundo, y el doble de rápido en los últimos cinco */
+    const m=Math.ceil((v.fin-n)/500);if(m!==sonidos.m){if(q<=0&&m>0&&(m%2===0||m<=10))suena('reloj',m<=10?m%2:m/2%2,m<=10);sonidos.m=m}
     if(u.t==='ra')da('a',d,0,'sello');if(u.t==='paso')da('a',d,0,'foro','poco',.6);if(u.t==='rep')da('a',d,0,'foro','mal',.7)}
-   if(f==='v'&&u.t==='ver'){const a=v.ra[v.vu][v.vi-1],T2=Q.total(v),fin=v.vi===5;da('a',d,.05,'sello');da('b',d,D.punto,'foro',a?.[1]?'bien':'mal',.75);if(fin&&T2>=META)da('m',d,D.punto+.3,'foro','mayor',.9);else if(fin&&v.vu)da('m',d,D.punto+.9,'foro','pierde',.7)}}
+   if(f==='v'&&u.t==='ver')da('a',d,.02,'sello');
+   if(f==='v'&&u.t==='pun'){const a=v.ra[v.vu][v.vp-1],T2=Q.total(v),fin=v.vp===5;for(let i=0;i<3;i++)da('t'+i,d,.03+i*.2,'tic',520+i*130,.4);if(a?.[1]){da('b',d,D.punto,'acierto');da('b2',d,D.punto+.1,'foro','bien',.5)}else da('b',d,D.punto,'tache');if(fin&&T2>=META)da('m',d,D.punto+.3,'foro','mayor',.9);else if(fin&&v.vu)da('m',d,D.punto+.9,'foro','pierde',.7)}}
   if(e==='fin')da('a',d,.9,'foro','premio',.7);
   /* La música cambia con cada parte y se hace chiquita cuando algo se revela. En la espera se turnan dos */
   const esp=Math.floor((T-prende_)/252)%2?'sala2':'sala';let p=esp,m=.34;
   if(e==='fam')p='sala2';if(['duelo','juega','cobra'].includes(e))p='atriles';if(e==='robo'||e==='rap'&&f==='c')p='juego';if(e==='rap'&&f!=='c')p='paquete';if(e==='fin')p='paquete';
-  if(u.t==='si'||u.t==='no')m=d<2?.12:.34;if(e==='cobra')m=d<5?.10:.32;if(e==='rap'&&f==='v')m=.14;if(e==='rap'&&f==='c')m=now()<v.ini?.08:.42;if(e==='fin')m=d<5?.10:.36;cama(m,p)}
+  if(u.t==='si'||u.t==='no')m=d<2?.12:.34;if(e==='cobra')m=d<5?.10:.32;if(e==='rap'&&f==='v')m=.14;if(e==='rap'&&f==='c')m=now()<v.ini?.08:.2;if(e==='fin')m=d<5?.10:.36;cama(m,p)}
 
  /* ---- Focos: se persiguen por grupo; de fiesta van más rápido ---- */
  let bri=null,fT=0;const brillo=()=>{if(bri)return bri;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,252,230,1)');g.addColorStop(.26,'rgba(255,236,170,.95)');g.addColorStop(.36,'rgba(255,190,80,.42)');g.addColorStop(1,'rgba(255,160,40,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return bri=c};
@@ -167,17 +170,21 @@ const Escena=(()=>{
  function toma(v,d){if(!S||!v.e)return'todo';if(v.e==='fam')return d<.5?'todo':d<3.7?'f0':d<6.9?'f1':'todo';if(v.e==='duelo'&&v.f==='llama')return d<.7?'todo':'duelo';if(v.e==='fin')return'fin';return'todo'}
  function salaDe(v){return!S||Q.sinDir(S)||!v.e?'foro':v.e==='fin'?'vacio':v.e==='rap'&&v.f!=='elige'?'rapido':'foro'}
  let cambia=0;function cambiaSala(n){sala=n;const f=n!=='rapido';for(const e of document.querySelectorAll('.en-foro'))e.hidden=!f;for(const e of document.querySelectorAll('.en-rapido'))e.hidden=f;for(const e of document.querySelectorAll('.mesas'))e.hidden=n!=='foro';for(const k of['foro','rapido','vacio'])$('pl-'+k).hidden=k!==n;gente.clear();cuadro.salto=1;cam={x:960,y:540,z:1};fT=0;for(const c of['fq0','fq1'])$(c).getContext('2d').clearRect(0,0,1920,1080)}
+ /* Corregir una respuesta o deshacer no repite el momento: se ve ya terminado */
+ const va_=()=>{const v=Q.j(S);return[v,v.des||v.ul?.t==='corr'?99:v.t?Math.max(0,(now()-v.t)/1000):99]};
+ /* Con la pestaña tapada el navegador deja de dibujar, pero los sonidos siguen */
+ const oye=()=>{if(!listo||!S)return;const[v,d]=va_();if(v.x!==xx){xx=v.x;hechos.clear();if(v.des)hechos.add('fx')}sonidos(v,d,performance.now()/1000)};
  function cuadro(){
-  if(!listo)return;const T=performance.now()/1000,dt=Math.min(.1,ult?T-ult:0);ult=T;const v=Q.j(S),d=v.des?99:v.t?Math.max(0,(now()-v.t)/1000):99;
+  if(!listo)return;const T=performance.now()/1000,dt=Math.min(.1,ult?T-ult:0);ult=T;const[v,d]=va_();
   if(v.x!==xx){xx=v.x;hechos.clear();if(v.des)hechos.add('fx');if(!v.e||v.f==='lee')Fiesta.para()}
   const q=salaDe(v);if(q!==sala&&!cambia){if(d>4||v.des||quieto)cambiaSala(q);else{cambia=1;const c=$('cortina');suena('foro','corte',.6);cl(c,'');void c.offsetWidth;cl(c,'va');setTimeout(()=>{cambiaSala(salaDe(Q.j(S)));setTimeout(()=>{cl(c,'');cambia=0},620)},560)}}
   const C=sala===q?TOMA[toma(v,d)]:TOMA.todo,k=1-Math.exp(-dt*3.4),tem=v.ul?.t==='no'&&d<.5?Math.sin(d*70)*13*(1-d/.5):0;cam.z+=(C[2]-cam.z)*k;const hx=960/cam.z,hy=540/cam.z;cam.x+=(C[0]-cam.x)*k;cam.y+=(C[1]-cam.y)*k;if(Math.abs(C[2]-cam.z)<.0006){cam.z=C[2]}
   const cx=Math.min(1920-hx,Math.max(hx,cam.x))+tem,cy=Math.min(1080-hy,Math.max(hy,cam.y)),K=fit()*cam.z,tr=`translate(${(innerWidth/2-cx*K).toFixed(2)}px,${(innerHeight/2-cy*K).toFixed(2)}px) scale(${K.toFixed(5)})`;if(cuadro.tr!==tr){cuadro.tr=tr;$('w').style.transform=$('w2').style.transform=tr}
   tablero(v,d);if(sala==='rapido')rapido(v,d);
   const G=mueve(lugares(v,d,T),dt,T);cuadro.salto=0;M.pinta(G,{x:cx,y:cy,k:K},innerWidth,innerHeight);letreros(v,d,G);if(S)sonidos(v,d,T);else cama(.34,'sala');
-  focos(T,v.e==='cobra'&&d<5||v.e==='fin'||v.e==='rap'&&v.f==='v'&&v.vi===5&&Q.total(v)>=META);Fiesta.cuadro();fluidez(dt)}
+  focos(T,v.e==='cobra'&&d<5||v.e==='fin'||v.e==='rap'&&v.f==='v'&&v.vp===5&&Q.total(v)>=META);Fiesta.cuadro();fluidez(dt)}
  /* Si el aparato no alcanza, baja la definición antes que los cuadros */
  let len=0,nn=0;function fluidez(dt){if(performance.now()/1000-prende_<4||dt>.3)return;nn++;if(dt>.027)len++;if(nn>=70){if(len>42&&dpr>.75){dpr=Math.max(.75,dpr*.86);mide()}nn=len=0}}
  addEventListener('resize',mide);
- return{inicia(o){now=o.now;suena=o.suena;cama=o.cama;Fiesta.inicia($('fiesta'))},carga,prende(){listo=true;prende_=performance.now()/1000},prendido:()=>listo,cuadro,lento(x){lento=x;mide()},ocupada:()=>!!S&&!!Q.j(S).e,portada(h){port=h},pinta(s,j,c=''){S=s;J=j||'';clave=c}}
+ return{inicia(o){now=o.now;suena=o.suena;cama=o.cama;Fiesta.inicia($('fiesta'))},carga,prende(){listo=true;prende_=performance.now()/1000},prendido:()=>listo,cuadro,oye,lento(x){lento=x;mide()},ocupada:()=>!!S&&!!Q.j(S).e,portada(h){port=h},pinta(s,j,c=''){S=s;J=j||'';clave=c}}
 })();

@@ -6,7 +6,7 @@
  let db=null,S=null,J=limpia(location.hash.slice(1))||(DENTRO?'':LS.get('tele-j','')),on=DENTRO||!!SS.get('tele-on');
  /* Sonido. El navegador solo deja sonar después de un toque */
  let son=null,mu=LS.get('tele-mu',true),fx=LS.get('tele-fx',true),vol=LS.get('tele-vol',80);
- const suena=(k,...a)=>{if(son&&(DENTRO||!document.hidden))try{son[k](...a)}catch(e){console.warn(e)}},cama=(v,k)=>{if(son)son.cama(k,v)};
+ const suena=(k,...a)=>{if(son)try{son[k](...a)}catch(e){console.warn(e)}},cama=(v,k)=>{if(son)son.cama(k,v)};
  const audio=()=>{if(!son){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;son=hazSonido(new A());son.foroTrae()}son.volumen(con?0:vol/100);son.efectos(fx);son.musica(mu);if(son.ac.state!=='running')son.ac.resume();manda()};
  /* La clave para dirigir: solo sale en esta pantalla y cambia cada vez que se usa o que alguien falla */
  let clave='',fallas=0;const otraClave=()=>{clave=String(1000+azar(9000));fallas=0;LS.set('tele-cl',J+clave)};
@@ -61,6 +61,7 @@
  let t=0;const mueve=()=>{document.body.classList.add('mueve');clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('mueve'),3500)};for(const e of['pointermove','pointerdown','keydown'])addEventListener(e,mueve);
  cual();Escena.inicia({now:()=>db?db.now():Date.now(),suena,cama});arma();
  (function cuadro(){try{Escena.cuadro()}catch(e){console.warn(e)}requestAnimationFrame(cuadro)})();
+ setInterval(()=>{if(document.hidden)try{Escena.oye()}catch(e){console.warn(e)}},120);
  for(;;){try{db=await abreBase(window.CONEX);break}catch(e){console.warn(e);$('red').hidden=false;await new Promise(r=>setTimeout(r,4000))}}
  $('red').hidden=true;
  if(J){const x=await pon(J);if(!x&&!DENTRO&&!on){J='';LS.set('tele-j',null)}}

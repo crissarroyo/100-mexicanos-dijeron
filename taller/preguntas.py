@@ -22,8 +22,8 @@ for f in sorted(glob.glob(D+'/preguntas-*.txt')):
             a=[x for x in dict.fromkeys(a) if nor(x)!=nor(m[1])];L.append([m[1],int(m[2])]+([a] if a else []))
             if len(m[1])>32:mal.append(w+' larga: '+m[1])
         L.sort(key=lambda r:-r[1]);s=sum(r[1] for r in L)
-        if not 4<=len(L)<=8:mal.append(w+' tiene %d respuestas'%len(L))
-        if not 85<=s<=100:mal.append(w+' suma %d'%s)
+        if not 5<=len(L)<=6:mal.append(w+' tiene %d respuestas'%len(L))
+        if not 78<=s<=100:mal.append(w+' suma %d'%s)
         if len(L)>1 and L[0][1]==L[1][1]:mal.append(w+' empate en el primer lugar')
         if len(t)>95:mal.append(w+' pregunta larga')
         q={'id':'%06x'%(zlib.crc32(nor(t).encode())&0xffffff),'t':t,'r':L}

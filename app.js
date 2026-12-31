@@ -85,11 +85,11 @@ const equis=n=>`<p class="eq" aria-label="${n} errores">${[1,2,3].map(i=>`<i cla
 const tablita=(v,d,corta)=>v.q&&v.f!=='llama'?`<section class="tb${corta?' corta':''}"><h2>${esc(v.q.t)}</h2><ol>${v.ab.map((a,i)=>{const ve=a&&!(v.ul?.t==='si'&&v.ul.i===i&&d<TMP.abre)&&!(a[2]&&d<TMP.cobra);return corta&&!ve?'':`<li class="${ve?a[2]?'re':'ab':''}">${ve?`<span>${esc(a[0])}</span><b>${a[1]}</b>`:`<i>${i+1}</i>`}</li>`}).join('')}</ol></section>`:'';
 function partida(){
  const v=Q.j(S),A=mando(),e=v.e,x=v.x,P=Q.pres(S),d=v.des?99:v.t?Math.max(0,(now()-v.t)/1000):99,Y=yo(),c0=Q.cfg(S),F=Q.fams(S),N=p=>esc(Q.nom(S,v,p)),fn=k=>esc(c0.n[k]),mo=(p,c='')=>monito(Q.mono(S,v,p),c),pi=Q.pide(S,v),yoF=F.findIndex(L=>L.some(z=>z.p===Y));
- const modo=A?'A':'P';if(!$('ju')||$('ju').dataset.m!==modo){app.innerHTML=`<div id="ju-c"></div><div id="ju" data-m="${modo}">${(A?['r','g','x','s','a','o']:['r','x','t','a','o']).map(k=>`<div id="ju-${k}"${k==='a'?' class="acc"':''}></div>`).join('')}</div>`;envX=-1}
+ const modo=A?'A':'P';if(!$('ju')||$('ju').dataset.m!==modo){app.innerHTML=`<div id="ju-c"></div><div id="ju" data-m="${modo}">${(A?['r','g','x','s','e','a','o']:['r','x','t','a','o']).map(k=>`<div id="ju-${k}"${k==='a'?' class="acc"':''}></div>`).join('')}</div>`;envX=-1}
  set($('ju-c'),cab());cl($('ju-c').firstChild,'cab'+(A||yoF<0?'':' t'+yoF));
  const B=(k,tx,c='',no)=>{const id=k+'~'+x;return`<button class="${c}" data-v="${id}" ${no||ocup?'disabled':''}>${conf===id?'¿Seguro? Toca otra vez':tx}</button>`};
  let c='',t='',a='',o='',g='',s='';const dicho=Q.dijo(S,v)[0],seg=v.f==='c'?Math.max(0,Math.ceil((v.fin-Math.max(now(),v.ini))/1000)):0,ini=v.f==='c'&&now()<v.ini;
- set($('ju-r'),e&&e!=='fin'?camino(v,c0)+marcador(v,c0):'');
+ set($('ju-r'),e&&e!=='fin'&&!(A&&e==='rap'&&v.f!=='elige')?camino(v,c0)+marcador(v,c0):'');
  if(A){ /* ---------- Quien dirige: la pregunta, las respuestas y un solo botón grande ---------- */
   const listas=preguntas(),q=v.q&&busP(v.q.id),di=(...L)=>g=`<section class="chu"><p class="chu-t">Di en voz alta</p>${L.map(z=>`<p>${z}</p>`).join('')}</section>`;
   const cambia=B('otra','Cambiar esta pregunta','lig');
@@ -101,7 +101,7 @@ function partida(){
    a=F[0].length&&F[1].length?B('empieza','Empezar la partida','xl'):`<button class="xl" disabled>${n?'Falta alguien en '+fn(F[0].length?1:0):'Falta que entren'}</button>`}
   if(e==='fam'){di(`¡Bienvenidos! Hoy juegan <b>${fn(0)}</b> contra <b>${fn(1)}</b>.`,'Tienen que adivinar qué respondería la mayoría. Mientras más gente lo diría, más puntos vale.');a=listas?B('ronda','Llamar al primer duelo','xl',d<1):''}
   /* El tablero de quien dirige: ve todas las respuestas y toca la que hayan dicho */
-  const juzga=()=>{if(!q)return;const es=dicho&&typeof dicho.v==='string'?dicho:null,i=es?entiende(es.v,q.r):-1,ya=i>=0&&v.ab[i],no=d<1.05||ocup;
+  const juzga=()=>{if(!q)return;const es=dicho&&typeof dicho.v==='string'?dicho:null,i=es?entiende(es.v,q.r):-1,ya=i>=0&&v.ab[i],no=d<.9||ocup;
    s=`<section class="jz"><h2>${esc(q.t)}</h2><div>${q.r.map((r,k)=>`<button data-si="${k}" class="${v.ab[k]?'ab':i===k?'su':''}" ${v.ab[k]||no?'disabled':''}><i>${k+1}</i><span>${esc(r[0])}</span><b>${r[1]}</b></button>`).join('')}</div></section>`;
    if(es){c+=`<p class="dijo"><small>${N(es.p)} escribió</small><b>${esc(es.v)}</b></p>`;a=i>=0&&!ya?B('si.'+i,`Sí está: ${esc(q.r[i][0])}`,'xl ver',no)+B('no','No está','roj',no):B('no',ya?'Ya salió: es error':'No está: es error','xl roj',no);if(i<0||ya)c+='<p class="tip cen">Si sí está, toca la respuesta en la lista.</p>'}
    else a=B('no','No está','xl roj',no)};
@@ -117,12 +117,12 @@ function partida(){
    if(v.f==='elige'){par=par.filter(p=>L.some(z=>z.p===p));const n=Math.min(2,L.length);di(`<b>${fn(v.tu)}</b>, escojan a dos personas para el Dinero Rápido.`);c=`<section class="caja"><h2>¿Quiénes pasan? <small>${par.length} de ${n}</small></h2><div class="quienes">${L.map(z=>`<button data-ac="par" data-p="${z.p}" class="${par.includes(z.p)?'on':''}" aria-pressed="${par.includes(z.p)}">${monito(z.a)}<span>${esc(z.n)}${par[0]===z.p&&n>1?' (1.º)':par[1]===z.p?' (2.º)':''}</span></button>`).join('')}</div>${L.length<2?'<p class="tip">Como es una sola persona, contesta las dos vueltas.</p>':''}</section>`;a=B('listos','Listos','xl',par.length<n)+(L.length>2?'<button class="sec" data-ac="parazar">Escoger al azar</button>':'')}
    else{const p=v.ps[v.vu],otro=v.ps[1-v.vu],T=RELOJ[c0.tf][v.vu];
     if(v.f==='l'){v.vu?di(`<b>${N(p)}</b>, son las mismas cinco preguntas en ${T} segundos.`,'Si dices una que ya se dijo, te pido otra.'):di(`<b>${N(p)}</b>, te hago cinco preguntas y tienes ${T} segundos.`,otro!==p?`<b>${N(otro)}</b>, voltéate y tápate los oídos.`:'Si no sabes, di «paso».');a=B('corre','Empezar el reloj','xl',d<1)}
-    if(v.f==='c'){const q=busP(v.qs[v.i].id),ya=v.vu?v.ra[0][v.i]?.[2]??-1:-1;s=`<section class="jz rapi"><p class="crono${seg<=5?' ya':''}">${ini?'¿Listos?':seg}</p><h2><small>${v.i+1} de 5</small>${esc(q?.t)}</h2><div>${(q?.r||[]).map((r,k)=>`<button data-ra="${k}" class="${ya===k?'ab':''}" ${ini?'disabled':''}><span>${esc(r[0])}</span><b>${ya===k?'ya la dijeron':r[1]}</b></button>`).join('')}</div></section>`;a=`<div class="dos2"><button class="roj" data-ra="-1" ${ini?'disabled':''}>Otra respuesta</button><button class="sec" data-paso="1" ${ini?'disabled':''}>Paso</button></div>`}
-    if(v.f==='v'){const R=v.ra[v.vu];c=`<section class="caja"><h2>Lo que dijo ${N(p)}</h2><ul class="res5">${R.map((r,i)=>{const q=busP(v.qs[i].id),ab=i<v.vi;return`<li class="${ab?'ab':''}"><button data-ac="corr" data-i="${i}" ${ab?'disabled':''}><small>${esc(v.qs[i].t)}</small><span>${r?esc(r[0]):'Sin respuesta'}</span><b>${r?r[1]:0}</b></button>${corr===i&&!ab?`<div class="ops2">${(q?.r||[]).map((z,k)=>v.vu&&v.ra[0][i]?.[2]===k?'':`<button class="sec" data-corr="${i}.${k}">${esc(z[0])} · ${z[1]}</button>`).join('')}<button class="roj" data-corr="${i}.-1">No está</button></div>`:''}</li>`}).join('')}</ul>${v.vi<5?'<p class="tip">Si algo se anotó mal, tócalo antes de enseñarlo.</p>':''}</section>`;
-     const T2=Q.total(v);a=v.vi<5?B('ver',v.vi?'Enseñar la que sigue':'Enseñar la primera','xl',v.vi>0&&d<TMP.punto+.4):T2>=META||v.vu?B('fin',T2>=META?`¡Ganaron con ${T2}! Celebrar`:'Terminar la partida','xl',d<TMP.punto+1):B('segundo',otro!==p?`Que pase ${N(otro)}`:'Segunda vuelta','xl',d<TMP.punto+1);if(v.vi===5&&T2<META&&!v.vu)di(`Llevan ${T2} puntos. Faltan <b>${META-T2}</b>.`)}}}
+    if(v.f==='c'){const q=busP(v.qs[v.i].id),ya=v.vu?v.ra[0][v.i]?.[2]??-1:-1,ant=v.vu&&ya<0&&v.ra[0][v.i]?.[0];s=`<section class="jz rapi"><p class="crono${seg<=5?' ya':''}">${ini?'¿Listos?':seg}</p><h2><small>${v.i+1} de 5</small>${esc(q?.t)}</h2><div>${(q?.r||[]).map((r,k)=>`<button data-ra="${k}" class="${ya===k?'ab':''}" ${ini?'disabled':''}><span>${esc(r[0])}</span><b>${ya===k?'ya la dijeron':r[1]}</b></button>`).join('')}</div>${ant?`<p class="tip">Antes ya dijeron: <b>${esc(ant)}</b></p>`:''}</section>`;a=`<div class="dos2"><button class="roj" data-ra="-1" ${ini?'disabled':''}>Otra respuesta</button><button class="sec" data-paso="1" ${ini?'disabled':''}>Paso</button></div>`}
+    if(v.f==='v'){const R=v.ra[v.vu];c=`<section class="caja"><h2>Lo que dijo ${N(p)}</h2><ul class="res5">${R.map((r,i)=>{const q=busP(v.qs[i].id),ab=i<v.vp,ve=i<v.vi;return`<li class="${ab?'ab':ve?'ve':''}"><button data-ac="corr" data-i="${i}" ${ab?'disabled':''}><small>${esc(v.qs[i].t)}</small><span>${r?esc(r[0]||borra_(v,i)||'Otra respuesta, falta escribirla'):'Sin respuesta'}</span><b>${r?r[1]:0}</b></button>${corr===i&&!ab?`<div class="ops2">${(q?.r||[]).map((z,k)=>v.vu&&v.ra[0][i]?.[2]===k?'':`<button class="sec" data-corr="${i}.${k}">${esc(z[0])} · ${z[1]}</button>`).join('')}<button class="roj" data-corr="${i}.-1">Dijo otra cosa</button></div>`:''}</li>`}).join('')}</ul>${v.vp<5?'<p class="tip">Si algo se anotó mal, tócalo antes de revelar sus puntos.</p>':''}</section>`;
+     const T2=Q.total(v);const sin=R[v.vi]&&R[v.vi][2]===-1&&!R[v.vi][0]&&!borra_(v,v.vi);a=v.vi>v.vp?B('pun','Revelar los puntos','xl ver',d<.5):v.vi<5?B('ver',sin?'Revelar sin escribirla':`Revelar la respuesta ${v.vi+1}`,'xl'+(sin?' sec':''),v.vi>0&&d<TMP.punto+.5):T2>=META||v.vu?B('fin',T2>=META?`¡Ganaron con ${T2}! Celebrar`:'Terminar la partida','xl',d<TMP.punto+1):B('segundo',otro!==p?`Que pase ${N(otro)}`:'Segunda vuelta','xl',d<TMP.punto+1);if(v.vp===5&&T2<META&&!v.vu)di(`Llevan ${T2} puntos. Faltan <b>${META-T2}</b>.`)}}}
   if(e==='fin'){c=`<p class="turno t${v.ga??0}"><small>${v.ga===null?'Terminó en':'Ganadores'}</small><b>${v.ga===null?'¡Empate!':fn(v.ga)}</b><small>${v.pts[0]} a ${v.pts[1]}${v.tot!==null&&v.tot!==undefined?` · Dinero Rápido: ${v.tot}`:''}</small></p>`;a=B('cero','Preparar otra partida','xl')}
   if(atrasL.length&&e&&!(e==='rap'&&v.f==='c'))o+=`<button class="lig" data-ac="deshaz">${conf==='deshaz'?'¿Seguro? Toca otra vez':'Deshacer lo último'}</button>`;
-  set($('ju-s'),s);set($('ju-g'),g);
+  set($('ju-s'),s);set($('ju-g'),g);escribe(v,ini);
  }else{ /* ---------- Quien juega ---------- */
   const me=yoG(),toca=pi.L.includes(Y)&&rol==='part',mia=S?.resp?.[Y]?.x===x?S.resp[Y].v:undefined,tarda=v.ul?.t==='si'?d<TMP.abre+.3:v.ul?.t==='no'?d<1.3:false;
   if(rol==='org')c=`<p class="dice cen"><b>${N(P)}</b> está dirigiendo.</p>`,a=`<button class="sec" data-ac="retoma">${conf==='retoma'?'¿Seguro? Toca otra vez':'Volver a dirigir yo'}</button>`;
@@ -140,20 +140,31 @@ function partida(){
    else{const p=v.ps[v.vu],seg2=v.ps[1]===Y&&v.vu===0&&v.ps[0]!==Y;
     if(seg2)c+='<p class="turno ya"><small>Tú sigues</small><b>No veas la tele</b></p><p class="tip cen">Voltéate y tápate los oídos hasta que te llamen.</p>';
     else if(toca)c+=`<p class="crono${seg<=5?' ya':''}">${ini?'¿Listos?':seg}</p>${ini?'':`<p class="pre5"><small>${v.i+1} de 5</small>${esc(v.qs[v.i].t)}</p>`}${v.ul?.t==='rep'?'<p class="mal">¡Esa ya la dijeron! Di otra</p>':''}`;
-    else c+=v.f==='l'?`<p class="turno t${v.tu}"><small>Contesta</small><b>${N(p)}</b></p>${p===Y?'<p class="tip cen">Puedes contestar en voz alta o escribir aquí.</p>':''}`:v.f==='c'?`<p class="crono">${ini?'':seg}</p><p class="dice cen">Contesta <b>${N(p)}</b></p>`:`<p class="turno t${v.tu}"><small>Llevan</small><b>${v.ra.reduce((s,L,k)=>s+L.reduce((n,r,i)=>n+(r&&(k<v.vu||i<v.vi-(d<TMP.punto?1:0))?r[1]:0),0),0)}</b><small>de ${META} puntos</small></p>`}}
+    else c+=v.f==='l'?`<p class="turno t${v.tu}"><small>Contesta</small><b>${N(p)}</b></p>${p===Y?'<p class="tip cen">Puedes contestar en voz alta o escribir aquí.</p>':''}`:v.f==='c'?`<p class="crono">${ini?'':seg}</p><p class="dice cen">Contesta <b>${N(p)}</b></p>`:`<p class="turno t${v.tu}"><small>Llevan</small><b>${Q.van(v,d)}</b><small>de ${META} puntos</small></p>`}}
   if(e==='fin')c+=`<p class="turno t${v.ga??0}"><small>${v.ga===null?'Terminó en':v.ga===yoF?'¡Ganaron!':'Ganadores'}</small><b>${v.ga===null?'¡Empate!':fn(v.ga)}</b><small>${v.pts[0]} a ${v.pts[1]}</small></p>${me?monito(me.a,'gd'+(v.ga===yoF?' salta':'')):''}`;
   /* Dónde escribir. En el Dinero Rápido el campo no se cambia entre una pregunta y otra, para no perder el teclado */
   if(toca&&pi.k==='di'&&!tarda&&!ini){const rp=e==='rap';if(mia!==undefined&&!rp&&!ed)t=`<div class="tag ya"><small>Mandaste</small><b>${esc(mia)}</b></div><button class="sec" data-ac="edita">Cambiar</button>`;
    else t=`<form data-f="di" class="di">${rp?'':`<label for="rsp">${e==='robo'?'Pónganse de acuerdo: ¿cuál falta?':'¡Te toca! ¿Qué dirían los demás?'}</label>`}<div class="fila"><input id="rsp" maxlength="40" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Tu respuesta"><button>Enviar</button></div>${rp?'<button type="button" class="sec" data-paso="1">Paso</button>':'<p class="tip cen">También puedes decirla en voz alta.</p>'}</form>`}
   const T=$('ju-t');if(T.contains(document.activeElement)&&!t.includes('id="rsp"'))document.activeElement.blur();if(!(T._h&&t.includes('id="rsp"')&&T._h===t))set(T,t);
   const k=v.g+x;if(vfue!==k&&toca&&!tarda&&!ini){vfue=k;ed=false;vibra(pi.k==='toca'?[60,40,60]:[140,70,140])}}
- set($('ju-x'),c);set($('ju-a'),a);set($('ju-o'),o);cl($('ju'),(A?'dir ':'')+'e-'+(e||'nada')+(t?' tec':''))}
+ set($('ju-x'),c);set($('ju-a'),a);set($('ju-o'),o);cl($('ju'),(A?'dir ':'')+'e-'+(e||'nada')+(e==='rap'?' f-'+v.f:'')+(t?' tec':''))}
+
+/* Cuando en el Dinero Rápido dicen algo que no está, quien dirige lo escribe aquí. El reloj sigue y el campo se queda hasta que se revelan sus puntos.
+   Lo escrito se guarda en este aparato y se manda al revelar. Cada campo se conserva entre repintadas para no perder el teclado */
+let bor=SS.get('bor')||{};const claveB=(v,i)=>v.g+v.vu+'-'+i,borra_=(v,i)=>junta(bor[claveB(v,i)],32);
+function escribe(v,ini){
+ const E=$('ju-e'),L=v.e==='rap'&&(v.f==='c'&&!ini||v.f==='v')?v.ra[v.vu].map((r,i)=>r&&r[2]===-1&&(!r[0]||r[0]===borra_(v,i))&&(v.f==='c'||i>=v.vp)?i:-1).filter(i=>i>=0):[],ids=L.map(i=>'es-'+claveB(v,i));
+ for(const c of[...E.children])if(!ids.includes(c.id))c.remove();
+ L.forEach((i,n)=>{let c=$(ids[n]);if(!c){c=document.createElement('form');c.id=ids[n];c.className='es';c.dataset.f='es';c.innerHTML=`<label for="ei${i}"><small>¿Qué dijo en la ${i+1}?</small>${esc(v.qs[i].t.replace(/^Menciona /,''))}</label><div class="fila"><input id="ei${i}" data-es="${claveB(v,i)}" maxlength="32" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="Escribe lo que dijo" value="${esc(bor[claveB(v,i)]||'')}"><button>Listo</button></div><div class="pa"></div>`;E.insertBefore(c,E.children[n]||null)}
+  /* Si se parece a una de la lista, la ofrece */
+  const t=borra_(v,i),R=busP(v.qs[i].id)?.r||[],k=t?entiende(t,R):-1,a=v.vu?v.ra[0][i]:0;
+  set(c.lastChild,a&&t&&(k>=0&&k===a[2]||a[2]===-1&&a[0]&&llana(a[0])===llana(t))?`<p>Ojo: <b>${esc(a[0])}</b> ya la dijeron en la primera vuelta.</p>`:k>=0?`<button type="button" class="sec" data-corr="${i}.${k}">Se parece a ${esc(R[k][0])}. Darle ${R[k][1]} puntos</button>`:'')})}
 
 /* ---- Hojas: menú, gente, tele, ayuda y personaje ---- */
 const pasos=l=>`<ol class="pas">${l.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>`;
 const HO={
  reglas:()=>`<h2>Cómo se juega</h2>${pasos(['Son dos familias. Hay que adivinar qué respondería <b>la mayoría</b>, no lo que tú opinas.','<b>Duelo.</b> Pasa una persona de cada familia. Contesta quien toque primero su botón, y quien diga la mejor respuesta decide si su familia juega o pasa.','<b>El tablero.</b> La familia contesta por turnos. Cada respuesta destapada suma puntos. Con tres errores se acaba su turno.','<b>El robo.</b> La otra familia da una sola respuesta. Si está en el tablero, se lleva todos los puntos.','Las últimas rondas valen <b>doble</b> y <b>triple</b>.','<b>Dinero Rápido.</b> Dos personas de la familia ganadora contestan cinco preguntas contra reloj. Si juntan 200 puntos, ganan.'])}<p class="tip">Los puntos son estimados: dicen más o menos cuántos de cada cien contestarían eso. No salen de una encuesta real.</p>`,
- dirigir:()=>`<h2>Cómo se dirige</h2>${pasos(['Lee lo que sale en <b>Di en voz alta</b>. Las respuestas solo se ven en tu celular.','Cuando alguien conteste, <b>toca su respuesta</b> en la lista. Si no está, toca <b>No está</b>.','Si contestan escribiendo, el juego te dice cuál es y tú nada más confirmas.','Si te equivocas, usa <b>Deshacer lo último</b>.','El <b>botón grande de abajo</b> siempre dice qué sigue.'])}<button class="sec" data-hoja="reglas">Reglas del juego</button>`,
+ dirigir:()=>`<h2>Cómo se dirige</h2>${pasos(['Lee lo que sale en <b>Di en voz alta</b>. Las respuestas solo se ven en tu celular.','Cuando alguien conteste, <b>toca su respuesta</b> en la lista. Si no está, toca <b>No está</b>.','En el <b>Dinero Rápido</b>, si dicen algo que no está en la lista toca <b>Otra respuesta</b>: el reloj sigue y tú la escribes abajo cuando puedas. Al final revelas primero la respuesta y luego los puntos.','Si contestan escribiendo, el juego te dice cuál es y tú nada más confirmas.','Si te equivocas, usa <b>Deshacer lo último</b>.','El <b>botón grande de abajo</b> siempre dice qué sigue.'])}<button class="sec" data-hoja="reglas">Reglas del juego</button>`,
  mono:()=>`<h2>Tu personaje</h2>${escoge()}<button data-ac="gmono">Guardar</button>`,
  nombres:()=>`<h2>Nombre de las familias</h2><form data-f="nombres" class="di">${[0,1].map(k=>`<label for="fn${k}">${k?'La turquesa':'La rosa'}</label><input id="fn${k}" maxlength="${LARGO}" autocomplete="off" placeholder="${FAM[k]}" value="${esc(noms?.[k]??(Q.cfg(S).n[k]===FAM[k]?'':Q.cfg(S).n[k]))}">`).join('')}<button>Guardar</button></form>`,
  tele:()=>`<h2>Conectar la tele</h2>${pasos([`En una computadora conectada a la tele abre <b>${LTELE().replace(/^https?:\/\//,'')}</b>`,`Toca <b>Ya tengo un código</b> y escribe <b>${J}</b>.`])}<button class="sec" data-ac="ctele">Copiar la liga de la tele</button>`,
@@ -181,14 +192,14 @@ async function avanza(id){
  else if(a==='jp')u=W(S,'jp',{pasa:z==='p'});
  else if(a==='final'){par=[];u=W(S,'final')}
  else if(a==='listos'){if(P)u=W(S,'listos',{ps:[par[0],par[1]||par[0]],qs:escogeP(P,v.u,5,true)})}
- else if(a==='corre')u=W(S,'corre',{now:now()});else u=W(S,a);
- const ok=await paso_(u,!['empieza','cero'].includes(a));if(ok){corr=-1;if(['corre','cero','empieza'].includes(a))atrasL=[];scrollTo({top:0,behavior:'smooth'})}}
+ else if(a==='corre')u=W(S,'corre',{now:now()});else if(a==='ver'||a==='pun')u=W(S,a,{s:borra_(v,a==='ver'?v.vi:v.vp)});else u=W(S,a);
+ const ok=await paso_(u,!['empieza','cero'].includes(a));if(ok){corr=-1;if(['corre','cero','empieza'].includes(a))atrasL=[];if(a==='empieza')SS.set('bor',bor={});scrollTo({top:0,behavior:'smooth'})}}
 /* Dinero Rápido: quien dirige toca la respuesta; k es su número, o -1 si no está */
 async function rapida(k,txt=''){const v=Q.j(S);if(ocup||!mando()||v.e!=='rap'||v.f!=='c'||now()<v.ini)return;const q=busP(v.qs[v.i].id);if(!q)return;
  if(k>=0&&v.vu&&v.ra[0][v.i]?.[2]===k){vibra([60,40,60]);return paso_(W(S,'repite'),false)}
- return paso_(W(S,'ra',{i:k,s:k>=0?q.r[k][0]:txt||'Otra respuesta',pt:k>=0?q.r[k][1]:0}),false)}
+ return paso_(W(S,'ra',{i:k,s:k>=0?q.r[k][0]:txt,pt:k>=0?q.r[k][1]:0}),false)}
 let pica=0;
-async function contesta(r){const v=Q.j(S);if(r===undefined||!Q.pide(S,v).L.includes(yo())||Date.now()-pica<200||r===1&&S.resp?.[yo()]?.x===v.x)return;pica=Date.now();vibra(40);envX=v.x;await doit({['resp/'+yo()]:{x:v.x,v:r,t:TS}});pinta()}
+async function contesta(r){const v=Q.j(S);if(r===undefined||!Q.pide(S,v).L.includes(yo())||Date.now()-pica<200||r===1&&S.resp?.[yo()]?.x===v.x)return;pica=Date.now();vibra(40);envX=v.x;try{await db.update(J,{['resp/'+yo()]:{x:v.x,v:r,t:TS}})}catch(e){/* Si alguien más ganó el botón, el paso ya cambió y no hay nada que avisar */await new Promise(z=>setTimeout(z,400));if(Q.j(S).x===v.x)aviso('No se pudo guardar. Intenta otra vez.',1)}pinta()}
 /* Lo que avanza solo, en el aparato de quien dirige: el botón del duelo, lo que escriben en el Dinero Rápido y el final del reloj */
 async function revisa(){
  if(!db||!S||ocup||!mando())return;const v=Q.j(S);if(autoX===v.x&&Date.now()-autoT<2500)return;const d=Q.dijo(S,v)[0];let f=null;
@@ -228,7 +239,7 @@ document.addEventListener('click',async ev=>{
  if(d.yo)return contesta(1);if(d.jp)return contesta(d.jp);
  if(d.paso)return mando()?paso_(W(S,'paso'),false):contesta('~');
  if(d.si!==undefined)return avanza('si.'+d.si+'~'+Q.j(S).x);if(d.ra!==undefined)return rapida(+d.ra);
- if(d.corr){const[i,k]=d.corr.split('.').map(Number),v=Q.j(S),r=busP(v.qs[i].id)?.r[k];corr=-1;return paso_(W(S,'corrige',{q:i,i:k,s:r?r[0]:v.ra[v.vu][i]?.[0]||'Otra respuesta',pt:r?r[1]:0}))}
+ if(d.corr){const[i,k]=d.corr.split('.').map(Number),v=Q.j(S),r=busP(v.qs[i].id)?.r[k];corr=-1;return paso_(W(S,'corrige',{q:i,i:k,s:r?r[0]:borra_(v,i),pt:r?r[1]:0}),v.f==='v')}
  if(d.ops!==undefined){ops=ops===d.ops?'':d.ops;conf='';return hoja('gente')}
  if(d.hoja){conf='';noms=null;return hoja(d.hoja)}
  if(d.v)return avanza(d.v);
@@ -239,6 +250,7 @@ document.addEventListener('pointerdown',ev=>{const b=ev.target.closest('button[d
 document.addEventListener('submit',async ev=>{
  ev.preventDefault();const f=ev.target,k=f.dataset.f,b=f.querySelector('button:not([type=button])');if(b.disabled)return;const val=i=>f.querySelector('#'+i)?.value;b.disabled=true;
  try{
+  if(k==='es'){document.activeElement?.blur();const v=Q.j(S),i=+f.querySelector('input').id.slice(2),t=borra_(v,i);if(v.f==='v'&&i<v.vi&&i>=v.vp&&t)await paso_(W(S,'corrige',{q:i,i:-1,s:t,pt:0}));return}
   if(!['agrega','di'].includes(k))document.activeElement?.blur();
   if(k==='cod'&&await busca(val('cod'))){paso='';msg='';pinta()}
   if(k==='part')await entra(val('nom'));
@@ -248,7 +260,7 @@ document.addEventListener('submit',async ev=>{
   if(k==='agrega'){const i=$('agr'),n=junta(i.value);if(!n)return i.focus();if(Q.gente(S).some(x=>igual(x.n)===igual(n)))return aviso('Ya hay alguien con ese nombre',1);if(await doit({['gente/_'+codigo(8)]:{n,a:otroMono(),t:TS,e:Q.menor(S)}},n+' ya está en la sala')){i.value='';i.blur();$('hoja')._h=null;pinta()}}
  }catch(e){console.warn(e);falla('No se pudo. Revisa tu internet e intenta otra vez.')}finally{b.disabled=false}
 });
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='nom')bNom=t.value;if(t.id==='cod')bCod=t.value;if(/^fn\d$/.test(t.id)){noms??=[$('fn0').value,$('fn1').value];noms[+t.id[2]]=t.value}if(t.id==='cla'){t.value=t.value.replace(/\D/g,'');bCla=t.value}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.es){bor[t.dataset.es]=t.value;SS.set('bor',bor);return}if(t.id==='nom')bNom=t.value;if(t.id==='cod')bCod=t.value;if(/^fn\d$/.test(t.id)){noms??=[$('fn0').value,$('fn1').value];noms[+t.id[2]]=t.value}if(t.id==='cla'){t.value=t.value.replace(/\D/g,'');bCla=t.value}});
 /* Mientras hay un dedo en la pantalla no se repinta, para no perder el toque */
 addEventListener('pointerdown',()=>tick=Date.now(),true);for(const e of['pointerup','pointercancel'])addEventListener(e,()=>setTimeout(()=>{tick=0;if(pend)pinta()},60),true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&hojaK)return hoja('');if(e.code==='Space'&&!/INPUT|BUTTON/.test(document.activeElement?.tagName)){const b=document.querySelector('button[data-yo]');if(b&&!b.disabled){e.preventDefault();contesta(1)}}});

@@ -11,8 +11,8 @@ const suerte=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;r
 /* Cuánto vale cada ronda y cuántos segundos dura cada vuelta del Dinero Rápido */
 const RONDAS={3:[1,2,3],5:[1,1,1,2,3]},RELOJ={r:[20,25],n:[30,35],c:[45,50]},FAM=['Familia Rosa','Familia Turquesa'];
 /* Segundos desde que se confirma un paso. La tele y los celulares usan los mismos.
-   abre: el suspenso antes de voltear una respuesta; tacha: lo que dura la equis; cobra y resto: cuándo se ven las que faltaron y cada cuánto; cuenta: el 3, 2, 1 antes del reloj; punto: cuándo salen los puntos en el Dinero Rápido */
-const TMP={fam:7.5,llama:3.2,abre:.95,tacha:1.7,cobra:3.4,resto:.75,cuenta:3.4,punto:1.5,fila:2.9};
+   abre: el suspenso antes de voltear una respuesta; tacha: lo que dura la equis; cobra y resto: cuándo se ven las que faltaron y cada cuánto; cuenta: el 3, 2, 1 antes del reloj; punto: el suspenso antes de los puntos del Dinero Rápido */
+const TMP={fam:7.5,llama:3.2,abre:.5,tacha:1.7,cobra:3.4,resto:.75,cuenta:3.4,punto:.7,fila:2.9};
 
 /* ---- Entender lo que escribieron ---- */
 const llana=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -64,6 +64,8 @@ const Q={
  /* Lo que ya contestaron en este paso, el primero que llegó va primero */
  dijo(S,v){const q=Q.pide(S,v);return q.L.map(p=>[p,S?.resp?.[p]]).filter(([,r])=>r&&r.x===v.x).sort((a,b)=>(a[1].t||0)-(b[1].t||0)).map(([p,r])=>({p,v:r.v}))},
  total:v=>(v.ra||[]).flat().reduce((a,x)=>a+(x?.[1]||0),0),
+ /* Lo que ya se enseñó en el Dinero Rápido. vi: respuestas a la vista; vp: puntos a la vista. d: segundos desde el último paso */
+ van:(v,d=99)=>{const n=(v.vp||0)-(v.f==='v'&&v.ul?.t==='pun'&&d<TMP.punto?1:0);return(v.ra||[]).reduce((s,L,k)=>s+L.reduce((a,x,i)=>a+(x&&(k<v.vu||i<n)?x[1]:0),0),0)},
  /* Después de la última ronda, si van empatados se juega otra que vale triple */
  vale:(S,r)=>RONDAS[Q.cfg(S).r][r-1]||3,
  luego(S,v){if(v.e!=='cobra')return'';return v.r>=Q.cfg(S).r&&v.pts[0]!==v.pts[1]?'final':'ronda'},
@@ -99,17 +101,20 @@ const W=(S,k,d={})=>{
  if(k==='turno'&&v.e==='juega'&&F[v.tu].some(z=>z.p===d.p))return pon({pe:d.p});
  /* ---- Dinero Rápido: ps, los dos que juegan; ra, lo que contestó cada quien ([lo que dijo, puntos, número de respuesta]) ---- */
  if(k==='final'&&v.e==='cobra'&&Q.luego(S,v)==='final')return pon({e:'rap',f:'elige',tu:v.pts[0]>v.pts[1]?0:1,ab:[],q:null,du:[],ps:null,ra:null});
- if(k==='listos'&&v.e==='rap'&&v.f==='elige'&&d.ps?.length===2&&d.qs?.length===5)return pon({f:'l',ps:d.ps,vu:0,qs:d.qs.map(q=>({id:q.id,t:q.t})),ra:[Array(5).fill(0),Array(5).fill(0)],i:0,vi:0,u:usa(d.qs.map(q=>q.id))});
+ if(k==='listos'&&v.e==='rap'&&v.f==='elige'&&d.ps?.length===2&&d.qs?.length===5)return pon({f:'l',ps:d.ps,vu:0,qs:d.qs.map(q=>({id:q.id,t:q.t})),ra:[Array(5).fill(0),Array(5).fill(0)],i:0,vi:0,vp:0,u:usa(d.qs.map(q=>q.id))});
  if(k==='corre'&&v.e==='rap'&&v.f==='l')return pon({f:'c',i:0,ini:Math.round(d.now+TMP.cuenta*1000),fin:Math.round(d.now+(TMP.cuenta+RELOJ[Q.cfg(S).tf][v.vu])*1000)});
  const sigue=ra=>{for(let j=1;j<=5;j++){const q=(v.i+j)%5;if(!ra[v.vu][q])return q}return-1};
- if(k==='ra'&&v.e==='rap'&&v.f==='c'){const ra=v.ra.map(L=>[...L]);ra[v.vu][v.i]=[String(d.s||'').slice(0,32),d.i>=0?d.pt:0,d.i];const q=sigue(ra);return q<0?pon({f:'v',ra,vi:0}):pon({ra,i:q,ul:{t:'ra'}})}
+ if(k==='ra'&&v.e==='rap'&&v.f==='c'){const ra=v.ra.map(L=>[...L]);ra[v.vu][v.i]=[String(d.s||'').slice(0,32),d.i>=0?d.pt:0,d.i];const q=sigue(ra);return q<0?pon({f:'v',ra,vi:0,vp:0}):pon({ra,i:q,ul:{t:'ra'}})}
  if(k==='paso'&&v.e==='rap'&&v.f==='c'){const q=sigue(v.ra);return pon({i:q<0?v.i:q,ul:{t:'paso'}})}
  if(k==='repite'&&v.e==='rap'&&v.f==='c')return pon({ul:{t:'rep'}});
- if(k==='tiempo'&&v.e==='rap'&&v.f==='c')return pon({f:'v',vi:0});
- if(k==='corrige'&&v.e==='rap'&&v.f==='v'&&d.q>=v.vi){const ra=v.ra.map(L=>[...L]);ra[v.vu][d.q]=d.i===-2?0:[d.s,d.pt,d.i];return pon({ra,ul:{t:'corr'}})}
- if(k==='ver'&&v.e==='rap'&&v.f==='v'&&v.vi<5)return pon({vi:v.vi+1,ul:{t:'ver'}});
- if(k==='segundo'&&v.e==='rap'&&v.f==='v'&&v.vi===5&&v.vu===0&&Q.total(v)<META)return pon({f:'l',vu:1,i:0,vi:0});
- if(k==='fin'&&(v.e==='rap'&&v.f==='v'&&v.vi===5||v.e==='cobra'||d.ya))return v.e&&v.e!=='fin'?pon({e:'fin',f:'',ga:v.pts[0]===v.pts[1]?null:v.pts[0]>v.pts[1]?0:1,tot:v.e==='rap'?Q.total(v):null,pe:null,du:[],q:null,ab:[]}):null;
+ if(k==='tiempo'&&v.e==='rap'&&v.f==='c')return pon({f:'v',vi:0,vp:0});
+ if(k==='corrige'&&v.e==='rap'&&(v.f==='v'&&d.q>=v.vp||v.f==='c'&&v.ra[v.vu][d.q])){const ra=v.ra.map(L=>[...L]);ra[v.vu][d.q]=[String(d.s||'').slice(0,32),d.pt,d.i];return pon({ra,ul:{t:'corr'}})}
+ /* Se enseña en dos pasos: primero lo que dijo (ver) y después cuánto vale (pun). d.s: lo que escribió quien dirige cuando dijeron otra cosa */
+ const anota=q=>{const ra=v.ra.map(L=>[...L]),r=ra[v.vu][q];if(r&&r[2]===-1&&d.s)ra[v.vu][q]=[String(d.s).slice(0,32),0,-1];return ra};
+ if(k==='ver'&&v.e==='rap'&&v.f==='v'&&v.vi<5&&v.vi===v.vp)return pon({ra:anota(v.vi),vi:v.vi+1,ul:{t:'ver'}});
+ if(k==='pun'&&v.e==='rap'&&v.f==='v'&&v.vi===v.vp+1)return pon({ra:anota(v.vp),vp:v.vp+1,ul:{t:'pun'}});
+ if(k==='segundo'&&v.e==='rap'&&v.f==='v'&&v.vp===5&&v.vu===0&&Q.total(v)<META)return pon({f:'l',vu:1,i:0,vi:0,vp:0});
+ if(k==='fin'&&(v.e==='rap'&&v.f==='v'&&v.vp===5||v.e==='cobra'||d.ya))return v.e&&v.e!=='fin'?pon({e:'fin',f:'',ga:v.pts[0]===v.pts[1]?null:v.pts[0]>v.pts[1]?0:1,tot:v.e==='rap'?Q.total(v):null,pe:null,du:[],q:null,ab:[]}):null;
  if(k==='cero')return{'juego/x':x+1,'juego/t':TS,'juego/s':JSON.stringify({e:'',u:v.u}),resp:null};
  /* Deshacer: vuelve a poner el estado anterior, que guarda el aparato de quien dirige */
  if(k==='deshaz'&&d.s){const z=JSON.parse(d.s);z.des=1;z.ul=null;return{'juego/x':x+1,'juego/t':TS,'juego/s':JSON.stringify(z),resp:null}}

@@ -14,15 +14,17 @@ Juego de preguntas por familias para jugar en grupo y en persona: una pantalla p
 4. **Rondas.** La partida completa son cinco (x1, x1, x1, x2, x3) y la corta tres (x1, x2, x3). Si empatan, hay desempate.
 5. **Dinero Rápido.** Dos personas de la familia ganadora contestan las mismas cinco preguntas contra reloj. Con 200 puntos ganan. La segunda no puede repetir respuestas.
 
-**Contestar.** En voz alta o escribiendo en el celular. En voz alta, quien dirige toca la respuesta en su lista. Si la escriben, el juego dice a cuál se parece y quien dirige confirma con el botón grande; en el Dinero Rápido se califica sola y se puede corregir antes de enseñarla.
+**Contestar.** En voz alta o escribiendo en el celular. En voz alta, quien dirige toca la respuesta en su lista. Si la escriben, el juego dice a cuál se parece y quien dirige confirma con el botón grande; en el Dinero Rápido se califica sola y se puede corregir antes de revelar sus puntos.
+
+**Revelar el Dinero Rápido.** Si dicen algo que no está en la lista, quien dirige toca «Otra respuesta»: el reloj sigue y le queda un campo para escribirla cuando pueda, incluso mientras ya se revelan las demás. Cada una se revela en dos pasos, primero la respuesta y luego los puntos.
 
 **Dirigir.** Hace falta la clave de 4 números que enseña la tele. Quien dirige ve las respuestas, lee la chuleta y lleva todo con un botón grande. «Deshacer lo último» regresa hasta doce pasos.
 
 ## Las preguntas
 
-- Son 200, con unas 1,400 respuestas; 146 sirven también para el Dinero Rápido. Una partida completa usa unas diez.
+- Son 200, con unas 1,180 respuestas; 146 sirven también para el Dinero Rápido. Una partida completa usa unas diez.
 - **Los puntos son estimados**: más o menos cuántos de cada cien dirían eso. No salen de una encuesta real.
-- Se escriben en `taller/preguntas-*.txt`, un renglón por pregunta: `*Pregunta|Respuesta 34:otra forma,otra|Respuesta 20`. El asterisco es para el Dinero Rápido. De 4 a 8 respuestas y hasta 100 puntos en total.
+- Se escriben en `taller/preguntas-*.txt`, un renglón por pregunta: `*Pregunta|Respuesta 34:otra forma,otra|Respuesta 20`. El asterisco es para el Dinero Rápido. De 5 a 6 respuestas, que ninguna se pueda confundir con otra, y hasta 100 puntos en total.
 - `python taller/preguntas.py` las revisa y arma `preguntas.js`, que solo carga el aparato de quien dirige.
 - Primero salen las que no se han visto en el aparato de quien dirige y luego las que salieron hace más tiempo.
 
