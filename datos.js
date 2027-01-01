@@ -11,8 +11,8 @@ const suerte=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;r
 /* Cuánto vale cada ronda y cuántos segundos dura cada vuelta del Dinero Rápido */
 const RONDAS={3:[1,2,3],5:[1,1,1,2,3]},RELOJ={r:[20,25],n:[30,35],c:[45,50]},FAM=['Familia Rosa','Familia Turquesa'];
 /* Segundos desde que se confirma un paso. La tele y los celulares usan los mismos.
-   abre: el suspenso antes de voltear una respuesta; tacha: lo que dura la equis; cobra y resto: cuándo se ven las que faltaron y cada cuánto; cuenta: el 3, 2, 1 antes del reloj; punto: el suspenso antes de los puntos del Dinero Rápido */
-const TMP={fam:7.5,llama:3.2,abre:.5,tacha:1.7,cobra:3.4,resto:.75,cuenta:3.4,punto:.7,fila:2.9};
+   abre: el suspenso antes de que una respuesta se empiece a escribir; letras: lo que tarda en escribirse; corta: lo mismo en las que faltaron; tacha: lo que dura la equis; resto: cada cuánto sale una de las que faltaron; cuenta: el 3, 2, 1 antes del reloj; punto: el suspenso antes de los puntos del Dinero Rápido */
+const TMP={fam:7.5,llama:3.2,abre:.4,letras:1.3,corta:.7,tacha:1.7,resto:.95,cuenta:3.4,punto:.7,fila:2.9};
 
 /* ---- Entender lo que escribieron ---- */
 const llana=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -65,6 +65,8 @@ const Q={
  dijo(S,v){const q=Q.pide(S,v);return q.L.map(p=>[p,S?.resp?.[p]]).filter(([,r])=>r&&r.x===v.x).sort((a,b)=>(a[1].t||0)-(b[1].t||0)).map(([p,r])=>({p,v:r.v}))},
  total:v=>(v.ra||[]).flat().reduce((a,x)=>a+(x?.[1]||0),0),
  /* Lo que ya se enseñó en el Dinero Rápido. vi: respuestas a la vista; vp: puntos a la vista. d: segundos desde el último paso */
+ /* Al acabar la ronda: cuándo sale el letrero de los puntos y cuándo empiezan las que faltaron. Si fue por una respuesta, primero se termina de escribir */
+ paga:v=>v.ul?.t==='no'?1.3:TMP.abre+TMP.letras+.7,faltan:v=>Q.paga(v)+2,
  van:(v,d=99)=>{const n=(v.vp||0)-(v.f==='v'&&v.ul?.t==='pun'&&d<TMP.punto?1:0);return(v.ra||[]).reduce((s,L,k)=>s+L.reduce((a,x,i)=>a+(x&&(k<v.vu||i<n)?x[1]:0),0),0)},
  /* Después de la última ronda, si van empatados se juega otra que vale triple */
  vale:(S,r)=>RONDAS[Q.cfg(S).r][r-1]||3,

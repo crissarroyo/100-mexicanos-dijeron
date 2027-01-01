@@ -3,7 +3,7 @@
 const Escena=(()=>{
  const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),VER=(document.currentScript.src.match(/v=(\d+)/)||[])[1]||'1',quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const set=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h;return true}return false},cl=(e,c)=>{if(e._c!==c){e._c=c;e.className=c}},on=(e,k,v)=>e.classList.toggle(k,!!v);
- const s01=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},mez=(a,b,t)=>a+(b-a)*t;
+ const s1=x=>Math.min(1,Math.max(0,x)),s01=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},mez=(a,b,t)=>a+(b-a)*t;
  let S=null,J='',clave='',now=()=>Date.now(),suena=()=>{},cama=()=>{},listo=false,prende_=0,port='',M=null,hoja=null,lento=false,dpr=1,ult=0,gente=new Map(),sala='foro',cam={x:960,y:540,z:1},FO=[[],[]],hechos=new Set(),xx=-1;
  /* Cuánto mide el dibujo en esta pantalla */
  const fit=()=>Math.min(innerWidth/1920,innerHeight/1080);
@@ -34,7 +34,7 @@ const Escena=(()=>{
   F.forEach((f,k)=>{let V=f.slice(0,10);const im=v.pe||v.du[k];if(im&&f.length>10&&!V.some(q=>q.p===im)){const q=f.find(q=>q.p===im);if(q)V=[...V.slice(0,9),q]}
    V.forEach((q,i)=>{const b=mesa(k,i,V.length),dl=duelo&&v.du[k]===q.p;
     if(dl){const br=v.f==='resp'&&v.bz===k||v.f==='gana'&&v.tu===k;L.push({p:q.p,a:q.a,n:q.n,x:(k?1:-1)*1.95,y:PISO,z:1.0,e:1.02,g:(k?-1:1)*.42,arco:1.6,yo:br,bajo:0,lat:k?1:-1,feliz:v.f==='gana'&&v.tu===k,braz:v.f==='lee'?.25:v.ul?.t==='toca'&&v.bz===k&&d<1.4?1:0});return}
-    const pe=v.e==='juega'&&v.pe===q.p,fe=v.e==='fam'&&(d>.5&&d<3.6&&k===0||d>3.7&&d<7&&k===1)||v.e==='cobra'&&v.ga===k&&d>.6||v.e==='robo'&&v.tu===k&&d>1.8&&d<4.5||v.e==='rap'&&v.f==='elige'&&v.tu===k;
+    const pe=v.e==='juega'&&v.pe===q.p,fe=v.e==='fam'&&(d>.5&&d<3.6&&k===0||d>3.7&&d<7&&k===1)||v.e==='cobra'&&v.ga===k&&d>Q.paga(v)-.3||v.e==='robo'&&v.tu===k&&d>1.8&&d<4.5||v.e==='rap'&&v.f==='elige'&&v.tu===k;
     const jt=v.e==='robo'&&v.tu===k?Math.sin(t*2.4+i*1.7)*.75:0;
     L.push({p:q.p,a:q.a,n:q.n,an:V.length>5?530/(V.length-1):114,...b,g:b.g+jt,z:b.z+(pe?.28:0),y:b.y+(pe?.24:0),yo:pe,feliz:fe,ola:fe?i:undefined,ve:!v.e||v.e==='fam'||pe||v.e==='rap'&&v.f==='elige'&&v.tu===k,triste:v.e==='cobra'&&v.ga!==k})})});
   return L}
@@ -57,6 +57,13 @@ const Escena=(()=>{
  const cabe=(s,anchos,altos,max,min=20)=>{/* el tamaño más grande con el que el texto entra en su caja */for(let z=max;z>min;z-=2){const W=s.split(' ');let n=1,l=0,ok=true;for(const w of W){const a=w.length*z*.68;if(a>anchos)ok=false;if(l&&l+a+z*.3>anchos){n++;l=a}else l+=(l?z*.3:0)+a}if(ok&&n*z*1.06<=altos)return z}return min};
  const FN=()=>Q.cfg(S).n;
  const marca={v:[0,0],de:[0,0],a:[0,0],t:[0,0]};
+ /* Una respuesta se escribe letra por letra y va borrando los puntos. p: de 0 (puros puntos) a 1 (completa) */
+ function llena(e,tx,pts,n){const s=e.querySelector('.le');e._p=-1;e._m=null;s.innerHTML=tx.split(' ').map(w=>`<span>${[...w].map(c=>`<i>${esc(c)}</i>`).join('')}</span>`).join(' ');s.style.fontSize=cabe(tx.toUpperCase(),334,n>6?68:118,54,20)+'px';e.querySelector('.pt').textContent=pts}
+ function escribe(e,p){if(e._p===p)return;e._p=p;const s=e.querySelector('.le'),L=s.querySelectorAll('i'),pu=e.querySelector('.pu');
+  if(!e._m&&p>0){/* en qué momento sale cada letra y hasta dónde quedan borrados los puntos */
+   let su=0,y=null,x0=0,re=1,an=0;const m=[...L].map((l,i)=>{const r=l.offsetLeft+l.offsetWidth;if(y!==null&&l.offsetTop>y+4){su+=x0;re=0}y=l.offsetTop;x0=r;if(re)an=r;return[su+r||i+1,an]});/* si va en varios renglones, los puntos se terminan de borrar con el primero, para que no se encimen */if(!re){const W=pu.offsetWidth,k=W/(an||W);for(const q of m)q[1]=Math.min(W,q[1]*k)}const to=m.at(-1)?.[0]||1,f=Math.min(.92,.5+.42*to/(s.offsetWidth||334));e._m={f,m:m.map(([a,b])=>[a/to*f,b])}}
+  const M=e._m;let x=0;L.forEach((l,i)=>{const ve=p>0&&p>=M.m[i][0]-1e-6;on(l,'on',ve);if(ve)x=M.m[i][1]});
+  if(M&&p>M.f)x+=(pu.offsetWidth-x)*(p-M.f)/(1-M.f);pu.style.clipPath=p>=1?'inset(0 0 0 100%)':x?`inset(0 0 0 ${x.toFixed(1)}px)`:''}
  function tablero(v,d){
   const lob=S&&!Q.sinDir(S)&&!v.e,sin=!!S&&Q.sinDir(S),F=S?Q.fams(S):[[],[]],P=$('preg'),T=$('tab'),logo=`<img src="foro/logo.webp?v=${VER}" alt="100 mexicanos dijeron">`;
   const veces=v.mu>1?(v.mu===2?' · Puntos dobles':' · Puntos triples'):'',tit=v.r>Q.cfg(S).r?'Desempate':'Ronda '+v.r;
@@ -72,14 +79,14 @@ const Escena=(()=>{
   else if(v.e==='rap'){h=`<div class="vis gano"><small>${esc(FN()[v.tu])}</small><h2 style="font-size:96px">¡Al final!</h2><p>Dos personas contestan cinco preguntas.<br>Si juntan ${META} puntos, ganan el Dinero Rápido.</p></div>`}
   else if(v.e==='fin'){const g=v.ga,si=v.tot!==null&&v.tot!==undefined;h=g===null||g===undefined?'<div class="vis gano"><h2>¡Empate!</h2><p>Gracias por jugar</p></div>':`<div class="vis gano"><small>${si&&v.tot>=META?'¡Ganaron el Dinero Rápido!':'Tenemos ganadores'}</small><h2 style="font-size:${cabe(FN()[g],1000,220,118)}px">¡${esc(FN()[g])}!</h2><p>${v.pts[g]} puntos${si?` · Dinero Rápido: ${v.tot}`:''}</p></div>`}
   if(!resp){T._q='';if(!(T.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'&&T._h&&h.includes('<form')))set(T,h)}
-  else{ /* las respuestas: cada una es una placa que se voltea */
-   const k=v.g+v.q.id;if(T._q!==k){T._q=k;T._h='';const n=v.ab.length;T.innerHTML=`<div class="resp" style="--f:${Math.ceil(Math.max(6,n)/2)}">${Array.from({length:Math.max(6,n)},(_,i)=>i<n?`<div class="r" style="--i:${i}"><div><div class="ca c0"><b>${i+1}</b></div><div class="ca c1"><span></span><b></b></div></div></div>`:`<div class="r vac" style="--i:${i}"></div>`).join('')}</div>`}
+  else{ /* las respuestas: cada una es un renglón de puntos que se borran mientras se escribe */
+   const k=v.g+v.q.id;if(T._q!==k){T._q=k;T._h='';const n=v.ab.length;T.innerHTML=`<div class="resp" style="--f:${Math.ceil(Math.max(6,n)/2)}">${Array.from({length:Math.max(6,n)},(_,i)=>i<n?`<div class="r" style="--i:${i}"><b class="nu">${i+1}</b><div class="lu"><u class="pu"></u><p class="le"></p></div><b class="pt"></b></div>`:`<div class="r vac" style="--i:${i}"></div>`).join('')}</div>`}
    const C=T.firstChild.children,faltan=v.e==='cobra'?v.ab.map((a,i)=>a[2]?i:-1).filter(i=>i>=0).reverse():[];
-   v.ab.forEach((a,i)=>{const e=C[i],ul=v.ul?.t==='si'&&v.ul.i===i,re=a&&a[2],k=re?faltan.indexOf(i):-1,ve=a&&(re?d>TMP.cobra+k*TMP.resto:!ul||d>TMP.abre);
-    if(a&&e._t!==a[0]){e._t=a[0];const s=e.querySelector('.c1 span');s.textContent=a[0];s.style.fontSize=cabe(a[0].toUpperCase(),356,v.ab.length>6?68:118,56,20)+'px';e.querySelector('.c1 b').textContent=a[1]}
-    on(e,'ab',ve);on(e,'re',re);on(e,'ya',ul&&ve&&d<3)})}
+   v.ab.forEach((a,i)=>{const e=C[i],ul=v.ul?.t==='si'&&v.ul.i===i,re=a&&a[2],k=re?faltan.indexOf(i):-1,p=!a?0:s1(re?(d-Q.faltan(v)-k*TMP.resto)/TMP.corta:ul?(d-TMP.abre)/TMP.letras:1),ve=p>=1;
+    if(a&&e._t!==a[0]){e._t=a[0];llena(e,a[0],a[1],v.ab.length)}if(a)escribe(e,p);
+    on(e,'ab',ve);on(e,'re',re);on(e,'ya',ul&&ve&&d<4)})}
   /* Marcadores de las familias */
-  const ll=v.e==='cobra'?d>1.5:true;
+  const ll=v.e==='cobra'?d>Q.paga(v):true;
   [0,1].forEach(k=>{const e=$('f'+k),nom=S?FN()[k]:FAM[k];let pts=v.pts[k];if(v.e==='cobra'&&!ll&&v.ga===k)pts-=v.po;
    const m=marca;if(m.a[k]!==pts){m.de[k]=m.v[k];m.a[k]=pts;m.t[k]=performance.now();if(pts>m.de[k]&&S)on(e,'sube',0),void e.offsetWidth,on(e,'sube',1)}m.v[k]=Math.round(mez(m.de[k],pts,s01((performance.now()-m.t[k])/900)));
    const xs=v.tu===k&&v.e==='juega'?v.st:v.e==='robo'&&v.tu!==k?3:0,ju=v.e==='juega'&&v.tu===k||v.e==='robo'&&v.tu!==k,act=v.e==='juega'||v.e==='robo'?v.tu===k:v.e==='cobra'?v.ga===k:v.e==='duelo'?v.f==='resp'&&v.bz===k||v.f==='gana'&&v.tu===k:v.e==='fam'?(d<3.7)===(k===0):v.e==='fin'?v.ga===k:v.e==='rap'&&v.tu===k;
@@ -87,8 +94,8 @@ const Escena=(()=>{
    if(set(e,`<p style="font-size:${cabe(nom,262,88,44,20)}px">${esc(nom)}</p>${!S||sin?'<b></b>':!v.e?`<b>${F[k].length}</b><em>${F[k].length===1?'jugador':'jugadores'}</em>`:`<b class="${m.v[k]>999?'lar':''}"></b><div class="xs">${ju?[1,2,3].map(i=>`<i class="${i<=nv?'on':''}">✕</i>`).join(''):''}</div>`}`)||v.e){if(S&&v.e){const b=e.querySelector('b');if(b.textContent!==String(m.v[k]))b.textContent=m.v[k],b.classList.toggle('lar',m.v[k]>999)}}
    on(e,'on',act&&S&&!!v.e)});
   /* El pozo, con lo que vale la ronda */
-  const z=$('pozo'),jg=v.q&&['duelo','juega','robo','cobra'].includes(v.e)&&v.f!=='llama';let po=Q.pozo(v);if(v.ul?.t==='si'&&d<TMP.abre+.35)po-=v.ab[v.ul.i]?.[1]||0;const mu=v.e==='cobra'&&d>.7;
-  on(z,'ve',jg&&(po>0||v.e!=='duelo')&&!(v.e==='cobra'&&d>1.6));if(jg){const n=po*(mu?v.mu:1);if(z._n!==n){if(n>(z._n||0))on(z,'pum',0),void z.offsetWidth,on(z,'pum',1);z._n=n}z._v=(z._v??0)+(n-(z._v??0))*.22;if(Math.abs(n-z._v)<.6)z._v=n;set(z,`${Math.round(z._v)}${v.mu>1?`<i>x${v.mu}</i>`:''}`)}
+  const z=$('pozo'),jg=v.q&&['duelo','juega','robo','cobra'].includes(v.e)&&v.f!=='llama';let po=Q.pozo(v);if(v.ul?.t==='si'&&d<TMP.abre+TMP.letras)po-=v.ab[v.ul.i]?.[1]||0;const mu=v.e==='cobra'&&d>Q.paga(v)-.6;
+  on(z,'ve',jg&&(po>0||v.e!=='duelo')&&!(v.e==='cobra'&&d>Q.paga(v)+.1));if(jg){const n=po*(mu?v.mu:1);if(z._n!==n){if(n>(z._n||0))on(z,'pum',0),void z.offsetWidth,on(z,'pum',1);z._n=n}z._v=(z._v??0)+(n-(z._v??0))*.22;if(Math.abs(n-z._v)<.6)z._v=n;set(z,`${Math.round(z._v)}${v.mu>1?`<i>x${v.mu}</i>`:''}`)}
   /* Botones del duelo */
   [0,1].forEach(k=>cl(document.querySelector('.b'+k),`bot b${k}${v.e==='duelo'&&v.f==='lee'?' esp':v.e==='duelo'&&v.f==='resp'&&v.ul?.t==='toca'&&v.bz===k?' ya':''}`))}
 
@@ -113,10 +120,10 @@ const Escena=(()=>{
   const N=p=>esc(Q.nom(S,v,p)),fn=k=>esc(FN()[k]);let g='',gc='',c='',ct='';
   if(S&&v.e){
    if(v.ul?.t==='no'&&v.e!=='cobra'&&d<TMP.tacha||v.e==='cobra'&&v.ul?.t==='no'&&d<1.2){const n=v.e==='robo'?3:v.ul.n||1;set($('equis'),X_.repeat(n));on($('equis'),'ve',1)}else if($('equis')._h){set($('equis'),'');on($('equis'),'ve',0)}
-   if(v.e==='duelo'){ct='t'+(v.f==='gana'?v.tu:v.bz??0);c=v.f==='llama'?'':v.f==='lee'?'El primero que toque el botón contesta':v.f==='resp'?(v.ul?.t==='toca'&&d<2.6?`¡<b>${N(v.du[v.bz])}</b> tocó primero!`:`Contesta <b>${N(v.du[v.bz])}</b>`):`<b>${fn(v.tu)}</b>, ¿juegan o pasan?`;if(v.ul?.t==='si'&&d<1.6)c=c.startsWith('Contesta')?'':c}
+   if(v.e==='duelo'){ct='t'+(v.f==='gana'?v.tu:v.bz??0);c=v.f==='llama'?'':v.f==='lee'?'El primero que toque el botón contesta':v.f==='resp'?(v.ul?.t==='toca'&&d<2.6?`¡<b>${N(v.du[v.bz])}</b> tocó primero!`:`Contesta <b>${N(v.du[v.bz])}</b>`):`<b>${fn(v.tu)}</b>, ¿juegan o pasan?`;if(v.ul?.t==='si'&&d<2.2)c=c.startsWith('Contesta')?'':c}
    if(v.e==='juega'){ct='t'+v.tu;c=v.pe?`Contesta <b>${N(v.pe)}</b>`:'';if(v.ul?.t==='jp'&&d<2.4)c=v.ul.pasa?`¡Pasan! Les toca a <b>${fn(v.tu)}</b>`:`¡A jugar, <b>${fn(v.tu)}</b>!`}
    if(v.e==='robo'){ct='t'+v.tu;c=`A robar con una sola respuesta: <b>${fn(v.tu)}</b>`;if(d>TMP.tacha&&d<TMP.tacha+2.3){g=`Tres errores<b style="font-size:${cabeR(FN()[v.tu])}rem">¡A robar!</b>${fn(v.tu)}`;gc='t'+v.tu}}
-   if(v.e==='cobra'){const a=v.ul?.t==='no'?1.3:1.5;if(d>a&&d<TMP.cobra+.5){g=`${v.ul?.todo?'¡Tablero completo!':v.ul?.robo===1?'¡Se robaron los puntos!':v.ul?.robo===0?'No se los pudieron robar':'Se llevan los puntos'}<b style="font-size:${cabeR(FN()[v.ga])}rem">${fn(v.ga)}</b>+${v.po} puntos`;gc='gana'}else if(d>TMP.cobra+.5){ct='t'+v.ga;c=`${v.po} puntos para <b>${fn(v.ga)}</b>`}if(d>a&&!hechos.has('fx')){hechos.add('fx');if(d<a+1.2&&!v.des)Fiesta.tira(v.ul?.todo||v.ul?.robo===1?2:1)}}
+   if(v.e==='cobra'){const a=Q.paga(v);if(d>a&&d<Q.faltan(v)+.1){g=`${v.ul?.todo?'¡Tablero completo!':v.ul?.robo===1?'¡Se robaron los puntos!':v.ul?.robo===0?'No se los pudieron robar':'Se llevan los puntos'}<b style="font-size:${cabeR(FN()[v.ga])}rem">${fn(v.ga)}</b>+${v.po} puntos`;gc='gana'}else if(d>Q.faltan(v)+.1){ct='t'+v.ga;c=`${v.po} puntos para <b>${fn(v.ga)}</b>`}if(d>a&&!hechos.has('fx')){hechos.add('fx');if(d<a+1.2&&!v.des)Fiesta.tira(v.ul?.todo||v.ul?.robo===1?2:1)}}
    if(v.e==='rap'){if(v.f==='elige')c='Escojan a dos personas';if(v.f==='v'&&v.vp===5&&d>TMP.punto+.9&&d<TMP.punto+5.5){const T=Q.total(v);if(T>=META){g='¡Ganaron el Dinero Rápido!<b>¡'+T+'!</b>'+fn(v.tu);gc='gana'}else if(v.vu){g=`Les faltaron ${META-T}<b>${T} puntos</b>¡Casi!`}}
     if(v.f==='c'&&v.ul?.t==='rep'&&d<1.6)c='¡Esa ya la dijeron! Otra'}
    if(v.e==='fin'&&!hechos.has('fx')&&d>.9){hechos.add('fx');if(d<3)Fiesta.tira(2)}}
@@ -139,11 +146,11 @@ const Escena=(()=>{
   if(e==='duelo'&&f==='llama'){da('a',d,.35,'foro','nombre',.6);da('b',d,1.25,'foro','sel',.8)}
   if(e==='duelo'&&f==='lee')da('a',d,.05,'foro','oferta',.55);
   if(u.t==='toca'){da('a',d,0,'nota',v.bz?660:880,.55);da('b',d,.13,'nota',v.bz?880:1175,.55)}
-  if(u.t==='si'){da('ab',d,D.abre-.03,'acierto');da('ab2',d,D.abre+.1,'foro',u.i===0?'gana':'bien',.6)}
+  if(u.t==='si'){da('ab',d,D.abre-.03,'acierto',D.letras);if(u.i===0&&e!=='cobra')da('ab2',d,D.abre+D.letras+.15,'foro','gana',.5)}
   if(u.t==='no')da('no',d,.02,'tache');
   if(u.t==='jp')da('jp',d,.1,'foro','sel',.8);
   if(e==='robo')da('ro',d,D.tacha,'foro','oferta',.8);
-  if(e==='cobra'){const a=u.t==='no'?1.3:1.5;da('ca',d,a,'foro','caja',.9);da('ga',d,a+.25,'foro',u.todo||u.robo===1?'premio':'gana',.8);let k=0;v.ab.forEach((x,i)=>{if(x[2])da('r'+i,d,D.cobra+k++*D.resto,'sello')})}
+  if(e==='cobra'){const a=Q.paga(v);da('ca',d,a,'foro','caja',.9);da('ga',d,a+.25,'foro',u.todo||u.robo===1?'premio':'gana',.8);for(let k=v.ab.filter(x=>x[2]).length;k--;)da('r'+k,d,Q.faltan(v)+k*D.resto-.03,'acierto',D.corta,.5)}
   if(e==='rap'){
    if(f==='elige')da('a',d,.3,'foro','entra',.7);if(f==='l')da('a',d,.75,'foro','nombre',.6);
    if(f==='c'){const n=now(),q=Math.ceil((v.ini-n)/1000),s=Math.ceil((v.fin-n)/1000);
@@ -153,12 +160,12 @@ const Escena=(()=>{
     const m=Math.ceil((v.fin-n)/500);if(m!==sonidos.m){if(q<=0&&m>0&&(m%2===0||m<=10))suena('reloj',m<=10?m%2:m/2%2,m<=10);sonidos.m=m}
     if(u.t==='ra')da('a',d,0,'sello');if(u.t==='paso')da('a',d,0,'foro','poco',.6);if(u.t==='rep')da('a',d,0,'foro','mal',.7)}
    if(f==='v'&&u.t==='ver')da('a',d,.02,'sello');
-   if(f==='v'&&u.t==='pun'){const a=v.ra[v.vu][v.vp-1],T2=Q.total(v),fin=v.vp===5;for(let i=0;i<3;i++)da('t'+i,d,.03+i*.2,'tic',520+i*130,.4);if(a?.[1]){da('b',d,D.punto,'acierto');da('b2',d,D.punto+.1,'foro','bien',.5)}else da('b',d,D.punto,'tache');if(fin&&T2>=META)da('m',d,D.punto+.3,'foro','mayor',.9);else if(fin&&v.vu)da('m',d,D.punto+.9,'foro','pierde',.7)}}
+   if(f==='v'&&u.t==='pun'){const a=v.ra[v.vu][v.vp-1],T2=Q.total(v),fin=v.vp===5;for(let i=0;i<3;i++)da('t'+i,d,.03+i*.2,'tic',520+i*130,.4);if(a?.[1]){da('b',d,D.punto,'acierto',.42)}else da('b',d,D.punto,'tache');if(fin&&T2>=META)da('m',d,D.punto+.3,'foro','mayor',.9);else if(fin&&v.vu)da('m',d,D.punto+.9,'foro','pierde',.7)}}
   if(e==='fin')da('a',d,.9,'foro','premio',.7);
   /* La música cambia con cada parte y se hace chiquita cuando algo se revela. En la espera se turnan dos */
   const esp=Math.floor((T-prende_)/252)%2?'sala2':'sala';let p=esp,m=.34;
   if(e==='fam')p='sala2';if(['duelo','juega','cobra'].includes(e))p='atriles';if(e==='robo'||e==='rap'&&f==='c')p='juego';if(e==='rap'&&f!=='c')p='paquete';if(e==='fin')p='paquete';
-  if(u.t==='si'||u.t==='no')m=d<2?.12:.34;if(e==='cobra')m=d<5?.10:.32;if(e==='rap'&&f==='v')m=.14;if(e==='rap'&&f==='c')m=now()<v.ini?.08:.2;if(e==='fin')m=d<5?.10:.36;cama(m,p)}
+  if(u.t==='si'||u.t==='no')m=d<2.6?.12:.34;if(e==='cobra')m=d<6?.10:.32;if(e==='rap'&&f==='v')m=.14;if(e==='rap'&&f==='c')m=now()<v.ini?.08:.2;if(e==='fin')m=d<5?.10:.36;cama(m,p)}
 
  /* ---- Focos: se persiguen por grupo; de fiesta van más rápido ---- */
  let bri=null,fT=0;const brillo=()=>{if(bri)return bri;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,252,230,1)');g.addColorStop(.26,'rgba(255,236,170,.95)');g.addColorStop(.36,'rgba(255,190,80,.42)');g.addColorStop(1,'rgba(255,160,40,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return bri=c};

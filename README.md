@@ -33,7 +33,7 @@ Juego de preguntas por familias para jugar en grupo y en persona: una pantalla p
 - `config.js`: conexión a Firebase, en `window.CONEX`. `database.rules.json`: reglas ya publicadas en el proyecto `mexicanos-dijeron-19786` (Realtime Database, plan gratuito, entrada anónima).
 - `datos.js`: lo que comparten todos: `Q` lee el estado, `W` calcula el siguiente paso, `TMP` son los tiempos y `entiende` decide a qué respuesta se parece lo escrito.
 - `app.js` y `estilo.css`: los celulares. `tele.js`: maneja la pantalla de la tele y la transmisión. `escena.js` y `tele.css`: lo que se ve en ella. `pantalla.html` es la misma tele para un Chromecast.
-- `sonido.js` y `sonidos/`: música y efectos, los mismos de «Atínale al precio». La función `sonidos` de `escena.js` dice qué suena en cada momento. Se apagan por separado en los botones de abajo de la tele.
+- `sonido.js` y `sonidos/`: música y efectos, los mismos de «Atínale al precio». La función `sonidos` de `escena.js` dice qué suena en cada momento. Las respuestas del tablero se escriben letra por letra y van borrando los puntos (`escribe` en `escena.js`) mientras suena `acierto`; los dos duran `TMP.letras`. Se apagan por separado en los botones de abajo de la tele.
 - `monitos3d.js`: los personajes en 3D (three.js), empaquetados desde `taller/pagina/`. Sin 3D se dibujan con `foro/monitos.webp`.
 - `foro/`: el foro dibujado. `foro.webp` y `mesas.webp` (lo que va delante de las personas), `rapido.webp`, `vacio.webp`, y `focos.json` con el lugar de cada foquito.
 - `bot.html?n=7#CÓDIGO`: mete de 1 a 10 bots a la sala. Contestan solos mientras esa página siga abierta.
