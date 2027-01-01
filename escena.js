@@ -58,7 +58,7 @@ const Escena=(()=>{
  const FN=()=>Q.cfg(S).n;
  const marca={v:[0,0],de:[0,0],a:[0,0],t:[0,0]};
  /* Una respuesta se escribe letra por letra y va borrando los puntos. p: de 0 (puros puntos) a 1 (completa) */
- function llena(e,tx,pts,n){const s=e.querySelector('.le');e._p=-1;e._m=null;s.innerHTML=tx.split(' ').map(w=>`<span>${[...w].map(c=>`<i>${esc(c)}</i>`).join('')}</span>`).join(' ');s.style.fontSize=cabe(tx.toUpperCase(),334,n>6?68:118,54,20)+'px';e.querySelector('.pt').textContent=pts}
+ function llena(e,tx,z){const s=e.querySelector('.le');e._p=-1;e._m=null;s.innerHTML=tx.split(' ').map(w=>`<span>${[...w].map(c=>`<i>${esc(c)}</i>`).join('')}</span>`).join(' ');s.style.fontSize=z+'px'}
  function escribe(e,p){if(e._p===p)return;e._p=p;const s=e.querySelector('.le'),L=s.querySelectorAll('i'),pu=e.querySelector('.pu');
   if(!e._m&&p>0){/* en qué momento sale cada letra y hasta dónde quedan borrados los puntos */
    let su=0,y=null,x0=0,re=1,an=0;const m=[...L].map((l,i)=>{const r=l.offsetLeft+l.offsetWidth;if(y!==null&&l.offsetTop>y+4){su+=x0;re=0}y=l.offsetTop;x0=r;if(re)an=r;return[su+r||i+1,an]});/* si va en varios renglones, los puntos se terminan de borrar con el primero, para que no se encimen */if(!re){const W=pu.offsetWidth,k=W/(an||W);for(const q of m)q[1]=Math.min(W,q[1]*k)}const to=m.at(-1)?.[0]||1,f=Math.min(.92,.5+.42*to/(s.offsetWidth||334));e._m={f,m:m.map(([a,b])=>[a/to*f,b])}}
@@ -83,7 +83,7 @@ const Escena=(()=>{
    const k=v.g+v.q.id;if(T._q!==k){T._q=k;T._h='';const n=v.ab.length;T.innerHTML=`<div class="resp" style="--f:${Math.ceil(Math.max(6,n)/2)}">${Array.from({length:Math.max(6,n)},(_,i)=>i<n?`<div class="r" style="--i:${i}"><b class="nu">${i+1}</b><div class="lu"><u class="pu"></u><p class="le"></p></div><b class="pt"></b></div>`:`<div class="r vac" style="--i:${i}"></div>`).join('')}</div>`}
    const C=T.firstChild.children,faltan=v.e==='cobra'?v.ab.map((a,i)=>a[2]?i:-1).filter(i=>i>=0).reverse():[];
    v.ab.forEach((a,i)=>{const e=C[i],ul=v.ul?.t==='si'&&v.ul.i===i,re=a&&a[2],k=re?faltan.indexOf(i):-1,p=!a?0:s1(re?(d-Q.faltan(v)-k*TMP.resto)/TMP.corta:ul?(d-TMP.abre)/TMP.letras:1),ve=p>=1;
-    if(a&&e._t!==a[0]){e._t=a[0];llena(e,a[0],a[1],v.ab.length)}if(a)escribe(e,p);
+    if(a&&e._t!==a[0]){e._t=a[0];llena(e,a[0],cabe(a[0].toUpperCase(),334,v.ab.length>6?68:118,54,20));e.querySelector('.pt').textContent=a[1]}if(a)escribe(e,p);
     on(e,'ab',ve);on(e,'re',re);on(e,'ya',ul&&ve&&d<4)})}
   /* Marcadores de las familias */
   const ll=v.e==='cobra'?d>Q.paga(v):true;
@@ -102,12 +102,14 @@ const Escena=(()=>{
  /* ---- Dinero Rápido ---- */
  function rapido(v,d){
   if(!v.ra)return;const R=$('rap'),n=now(),va=v.f==='c'&&n>=v.ini,seg=v.f==='c'?Math.max(0,Math.ceil((v.fin-Math.max(n,v.ini))/1000)):v.f==='l'?RELOJ[Q.cfg(S).tf][v.vu]:0;
-  if(!R.firstChild)R.innerHTML=`<div class="rq"></div><div class="rf">${Array.from({length:5},(_,i)=>[0,1].map(k=>`<div class="ra" data-c="${k}${i}"><i>${i+1}</i><span></span><b></b></div>`).join('')).join('')}<div class="tapado"><b>Aquí no se ve nada</b></div></div><div class="rt"></div>`;
+  if(!R.firstChild)R.innerHTML=`<div class="rq"></div><div class="rf">${Array.from({length:5},(_,i)=>[0,1].map(k=>`<div class="ra" data-c="${k}${i}"><b class="nu">${i+1}</b><div class="lu"><u class="pu"></u><p class="le"></p></div><b class="pts"></b></div>`).join('')).join('')}<div class="tapado"><b>Aquí no se ve nada</b></div></div><div class="rt"></div>`;
   const N=v.ps.map(p=>Q.nom(S,v,p));
   set(R.children[0],va?`<div style="font-size:${cabe(v.qs[v.i].t,1150,88,46)}px">${esc(v.qs[v.i].t)}</div>`:v.f==='v'&&v.vi>0?`<div style="font-size:${cabe(v.qs[v.vi-1].t,1150,88,46)}px">${esc(v.qs[v.vi-1].t)}</div>`:`<div style="font-size:44px"><span>${v.vu?'Segunda vuelta':'Primera vuelta'}</span> · ${v.f==='v'?'a ver qué dijo '+esc(N[v.vu]):'contesta '+esc(N[v.vu])}</div>`);
   for(const e of R.querySelectorAll('.ra')){const k=+e.dataset.c[0],i=+e.dataset.c[1],a=v.ra[k][i],pas=k<v.vu,ya=pas||v.f==='v'&&k===v.vu&&v.vi>i,pu=pas||ya&&v.vp>i&&(v.vp>i+1||v.ul?.t!=='pun'||d>TMP.punto),hay=k===v.vu&&a&&!ya;
-   cl(e,'ra'+(v.f==='c'&&va&&k===v.vu&&v.i===i?' va':'')+(ya?' di':'')+(pu?a?.[1]?' pu':' ce':ya&&v.vp===i&&v.ul?.t!=='pun'?' es':ya&&!pu?' es su':''));const tx=ya?(a?esc(a[0]||'Otra respuesta'):'Sin respuesta'):hay?'<span class="pt"><u></u><u></u><u></u></span>':'';
-   if(set(e.children[1],tx)&&ya)e.children[1].style.fontSize=cabe((a?a[0]||'Otra respuesta':'Sin respuesta').toUpperCase(),400,44,37,17)+'px';set(e.children[2],pu?String(a?.[1]||0):'')}
+   /* Lo que dijo se escribe igual que en el tablero; después salen sus puntos */
+   const p=!ya?0:!pas&&v.ul?.t==='ver'&&i===v.vi-1?s1((d-.05)/TMP.letras):1,tx=ya?a?a[0]||'Otra respuesta':'Sin respuesta':'';
+   if((e._t??'')!==tx){e._t=tx;llena(e,tx,cabe(tx.toUpperCase(),400,44,37,17))}escribe(e,p);
+   cl(e,'ra'+(v.f==='c'&&va&&k===v.vu&&v.i===i?' va':'')+(hay?' hay':'')+(ya?' di':'')+(pu?a?.[1]?' si':' ce':ya&&p>=1?v.vp===i&&v.ul?.t!=='pun'?' es':' es su':''));set(e.children[2],pu?String(a?.[1]||0):'')}
   on(R.querySelector('.tapado'),'ve',v.vu===1&&(v.f==='l'||v.f==='c'));
   const tot=Q.van(v,d),tap=v.vu===1&&v.f!=='v';
   R._v=(R._v??0)+(tot-(R._v??0))*.2;if(Math.abs(tot-R._v)<.6)R._v=tot;set(R.children[2],tap?`<span>Faltan <b style="min-width:0">${Math.max(0,META-tot)}</b> puntos para ganar</span>`:`Total <b>${Math.round(R._v)}</b> de ${META}`);cl(R.children[2],'rt'+(tot>=META?' ya':''));
@@ -159,7 +161,7 @@ const Escena=(()=>{
     /* El tictac: uno por segundo, y el doble de rápido en los últimos cinco */
     const m=Math.ceil((v.fin-n)/500);if(m!==sonidos.m){if(q<=0&&m>0&&(m%2===0||m<=10))suena('reloj',m<=10?m%2:m/2%2,m<=10);sonidos.m=m}
     if(u.t==='ra')da('a',d,0,'sello');if(u.t==='paso')da('a',d,0,'foro','poco',.6);if(u.t==='rep')da('a',d,0,'foro','mal',.7)}
-   if(f==='v'&&u.t==='ver')da('a',d,.02,'sello');
+   if(f==='v'&&u.t==='ver')v.ra[v.vu][v.vi-1]?da('a',d,.02,'acierto',D.letras,.7):da('a',d,.02,'sello');
    if(f==='v'&&u.t==='pun'){const a=v.ra[v.vu][v.vp-1],T2=Q.total(v),fin=v.vp===5;for(let i=0;i<3;i++)da('t'+i,d,.03+i*.2,'tic',520+i*130,.4);if(a?.[1]){da('b',d,D.punto,'acierto',.4)}else da('b',d,D.punto,'tache');if(fin&&T2>=META)da('m',d,D.punto+.3,'foro','mayor',.9);else if(fin&&v.vu)da('m',d,D.punto+.9,'foro','pierde',.7)}}
   if(e==='fin')da('a',d,.9,'foro','premio',.7);
   /* La música cambia con cada parte y se hace chiquita cuando algo se revela. En la espera se turnan dos */
@@ -183,7 +185,7 @@ const Escena=(()=>{
  const oye=()=>{if(!listo||!S)return;const[v,d]=va_();if(v.x!==xx){xx=v.x;hechos.clear();if(v.des)hechos.add('fx')}sonidos(v,d,performance.now()/1000)};
  function cuadro(){
   if(!listo)return;const T=performance.now()/1000,dt=Math.min(.1,ult?T-ult:0);ult=T;const[v,d]=va_();
-  if(v.x!==xx){xx=v.x;hechos.clear();if(v.des)hechos.add('fx');if(!v.e||v.f==='lee')Fiesta.para()}
+  if(v.x!==xx){xx=v.x;hechos.clear();if(v.des)hechos.add('fx');if(!v.e||v.f==='lee'||v.f==='l')Fiesta.para()}
   const q=salaDe(v);if(q!==sala&&!cambia){if(d>4||v.des||quieto)cambiaSala(q);else{cambia=1;const c=$('cortina');suena('foro','corte',.6);cl(c,'');void c.offsetWidth;cl(c,'va');setTimeout(()=>{cambiaSala(salaDe(Q.j(S)));setTimeout(()=>{cl(c,'');cambia=0},620)},560)}}
   const C=sala===q?TOMA[toma(v,d)]:TOMA.todo,k=1-Math.exp(-dt*3.4),tem=v.ul?.t==='no'&&d<.5?Math.sin(d*70)*13*(1-d/.5):0;cam.z+=(C[2]-cam.z)*k;const hx=960/cam.z,hy=540/cam.z;cam.x+=(C[0]-cam.x)*k;cam.y+=(C[1]-cam.y)*k;if(Math.abs(C[2]-cam.z)<.0006){cam.z=C[2]}
   const cx=Math.min(1920-hx,Math.max(hx,cam.x))+tem,cy=Math.min(1080-hy,Math.max(hy,cam.y)),K=fit()*cam.z,tr=`translate(${(innerWidth/2-cx*K).toFixed(2)}px,${(innerHeight/2-cy*K).toFixed(2)}px) scale(${K.toFixed(5)})`;if(cuadro.tr!==tr){cuadro.tr=tr;$('w').style.transform=$('w2').style.transform=tr}

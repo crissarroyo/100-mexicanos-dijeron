@@ -144,8 +144,9 @@ const revisaLlaves=(S,yo,clave)=>{if(!S||S.org!==yo||S.tv!==yo)return null;const
 const ajuste=(S,n)=>{let c={};try{c=JSON.parse(S?.cfg?.s||'{}')||{}}catch(e){}return JSON.stringify({...c,...n})};
 /* Hace un juego nuevo con un código que nadie esté usando */
 async function juegoNuevo(db,quien){let mal;for(let i=0;i<6;i++){const j=codigo();try{if(await db.lee(j))continue;await db.crea(j,{t:TS,...quien});return j}catch(e){mal=e}}throw mal||Error('sin código')}
-/* Dibujo de un código QR como un solo trazo */
-function trazoQR(texto){const q=qrcode(0,'M');q.addData(texto);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let i=0;i<n;i++)if(q.isDark(y,i)){let w=1;while(i+w<n&&q.isDark(y,i+w))w++;d+=`M${i} ${y}h${w}v1h-${w}z`;i+=w}return{n,d}}
+/* Dibujo de un código QR como un solo trazo. Se pide en cada cuadro, así que los últimos se guardan hechos */
+const QRS=new Map();
+function trazoQR(texto){const ya=QRS.get(texto);if(ya)return ya;const q=qrcode(0,'M');q.addData(texto);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let i=0;i<n;i++)if(q.isDark(y,i)){let w=1;while(i+w<n&&q.isDark(y,i+w))w++;d+=`M${i} ${y}h${w}v1h-${w}z`;i+=w}if(QRS.size>7)QRS.clear();const z={n,d};QRS.set(texto,z);return z}
 const svgQR=(q,t)=>`<svg viewBox="-3 -3 ${q.n+6} ${q.n+6}" role="img" aria-label="${t}" shape-rendering="crispEdges"><rect x="-3" y="-3" width="${q.n+6}" height="${q.n+6}" fill="#fff"/><path fill="#1d1456" d="${q.d}"/></svg>`;
 const LIGA=j=>new URL('./',location.href).href+'#'+j;
 const monito=(a,c='')=>`<i class="mono ${c}" style="background-position:${a%10/9*100}% ${(a/10|0)/9*100}%"></i>`;
