@@ -160,7 +160,7 @@ const Escena=(()=>{
     const m=Math.ceil((v.fin-n)/500);if(m!==sonidos.m){if(q<=0&&m>0&&(m%2===0||m<=10))suena('reloj',m<=10?m%2:m/2%2,m<=10);sonidos.m=m}
     if(u.t==='ra')da('a',d,0,'sello');if(u.t==='paso')da('a',d,0,'foro','poco',.6);if(u.t==='rep')da('a',d,0,'foro','mal',.7)}
    if(f==='v'&&u.t==='ver')da('a',d,.02,'sello');
-   if(f==='v'&&u.t==='pun'){const a=v.ra[v.vu][v.vp-1],T2=Q.total(v),fin=v.vp===5;for(let i=0;i<3;i++)da('t'+i,d,.03+i*.2,'tic',520+i*130,.4);if(a?.[1]){da('b',d,D.punto,'acierto',.42)}else da('b',d,D.punto,'tache');if(fin&&T2>=META)da('m',d,D.punto+.3,'foro','mayor',.9);else if(fin&&v.vu)da('m',d,D.punto+.9,'foro','pierde',.7)}}
+   if(f==='v'&&u.t==='pun'){const a=v.ra[v.vu][v.vp-1],T2=Q.total(v),fin=v.vp===5;for(let i=0;i<3;i++)da('t'+i,d,.03+i*.2,'tic',520+i*130,.4);if(a?.[1]){da('b',d,D.punto,'acierto',.4)}else da('b',d,D.punto,'tache');if(fin&&T2>=META)da('m',d,D.punto+.3,'foro','mayor',.9);else if(fin&&v.vu)da('m',d,D.punto+.9,'foro','pierde',.7)}}
   if(e==='fin')da('a',d,.9,'foro','premio',.7);
   /* La música cambia con cada parte y se hace chiquita cuando algo se revela. En la espera se turnan dos */
   const esp=Math.floor((T-prende_)/252)%2?'sala2':'sala';let p=esp,m=.34;

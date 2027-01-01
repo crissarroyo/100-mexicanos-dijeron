@@ -25,9 +25,10 @@ function hazSonido(ac){
   cama(n,v){for(const k in suena)if(k!==n||!v){const x=suena[k];delete suena[k];x.no=1;if(x.k){x.k.gain.setTargetAtTime(0,ac.currentTime,.3);x.s.stop(ac.currentTime+1.8)}}if(!n||!v)return;const x=suena[n];if(x){if(x.v!==v){x.v=v;x.k?.gain.setTargetAtTime(v,ac.currentTime,.35)}return}const y=suena[n]={v};usa(n);trae(n).then(b=>{if(!b||y.no)return;Object.assign(y,nace(b,.0001,mus,DUR[n]));y.k.gain.setTargetAtTime(y.v,ac.currentTime,.6)})},
   tic(f,v=.3){const t=T();nota(f,t,.07,v,f*.7);ruido(t,.025,v*.6,4200)},
  /* Acierto: una corrida de notas que sube, tipo arpa, mientras se escribe la respuesta, y se queda sonando al final (la escogió Criss); d es cuánto tarda en escribirse. Tache: chicharra grave. Los dos bajan la música un momento para que se oigan bien */
-  acierto(d=1.3,v=1){const t=T(),E=[784,880,1046.5,1174.7,1318.5,1568,1760,2093,2349,2637,3136,3520,4186],n=Math.min(13,Math.max(5,Math.round(d/.085))),p=d/n,k=.12*v;agacha(t,d+.8);
-   for(let j=0;j<n;j++){const f=E[Math.round(j*12/(n-1))],x=t+j*p;campo(f,x,.9,k);campo(f*2,x,.9,k*.2)}
-   for(const[f,a]of[[1046.5,.8],[2093,1],[2637,.7]])for(const[m,z]of[[1,1],[2,.35],[3,.12]])campo(f*m,t+d,1.4,k*a*z)},
+  acierto(d=.65,v=1){const t=T(),E=[659.3,784,880,1046.5,1174.7,1318.5,1568,1760,2093,2349],n=Math.min(10,Math.max(5,Math.round(d/.065))),p=d/n,k=.12*v;agacha(t,d+.9);
+   for(let j=0;j<n;j++){const f=E[10-n+j],x=t+j*p;campo(f,x,.7,k);campo(f*2,x,.7,k*.2)}
+   /* La última sigue subiendo y se queda; las otras dos la acompañan bajito. Nunca cae a una nota más grave */
+   for(const[f,a]of[[2637,1.05],[2093,.5],[1568,.35]])for(const[m,z]of[[1,1],[2,.2]])campo(f*m,t+d,1.5,k*a*z)},
   tache(){const t=T();agacha(t,1.4);const g=ac.createGain(),b=ac.createBiquadFilter();b.type='lowpass';b.frequency.value=1500;b.Q.value=.8;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.012);g.gain.setValueAtTime(.3,t+.72);g.gain.linearRampToValueAtTime(0,t+.86);for(const f of[92,97.5,184,138.5]){const s=ac.createOscillator();s.type=f>150?'square':'sawtooth';s.frequency.value=f;s.connect(b);s.start(t);s.stop(t+.9)}b.connect(g);g.connect(fx)},
   /* Tictac del reloj: dos golpes de madera que se turnan */
   reloj(a,fuerte){const t=T(),v=fuerte?2.6:1.9;ruido(t,.05,v,a?2900:2100);campo(a?1480:1050,t,.13,v*.8);campo(a?2960:2100,t,.06,v*.35)},
