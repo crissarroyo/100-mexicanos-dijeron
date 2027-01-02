@@ -16,7 +16,7 @@ Juego de preguntas por familias para jugar en grupo y en persona: una pantalla p
 
 **Contestar.** En voz alta o escribiendo en el celular. En voz alta, quien dirige toca la respuesta en su lista. Si la escriben, el juego dice a cuál se parece y quien dirige confirma con el botón grande; en el Dinero Rápido se califica sola y se puede corregir antes de revelar sus puntos.
 
-**Revelar el Dinero Rápido.** Si dicen algo que no está en la lista, quien dirige toca «Otra respuesta»: el reloj sigue y le queda un campo para escribirla cuando pueda, incluso mientras ya se revelan las demás. Cada una se revela en dos pasos, primero la respuesta y luego los puntos.
+**Revelar el Dinero Rápido.** Si dicen algo que no está en la lista, quien dirige toca «Otra respuesta» y pasa de inmediato a la siguiente, sin escribir nada con el reloj corriendo. Al revelar, cuando le toca a esa, sale un solo campo para escribir qué dijo; «Revelar» la escribe en la tele. También se puede revelar sin escribirla. Vale 0, a menos que se parezca a una de la lista y quien dirige le dé esos puntos. Cada una se revela en dos pasos, primero la respuesta y luego los puntos.
 
 **Dirigir.** Hace falta la clave de 4 números que enseña la tele. Quien dirige ve las respuestas, lee la chuleta y lleva todo con un botón grande. «Deshacer lo último» regresa hasta doce pasos.
 
